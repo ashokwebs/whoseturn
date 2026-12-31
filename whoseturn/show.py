@@ -24,11 +24,12 @@ _RESET = "\x1b[0m"
 _DIM = "\x1b[2m"
 
 
-def _enable_windows_ansi() -> bool:
+def _enable_windows_ansi(env: Mapping[str, str] | None = None) -> bool:
     """Enable Virtual Terminal Processing on Windows 10+ consoles when possible."""
-    if sys.platform != "win32":
+    environ = os.environ if env is None else env
+    if environ.get("WT_SESSION") or environ.get("ANSICON") or environ.get("TERM_PROGRAM"):
         return True
-    if os.environ.get("WT_SESSION") or os.environ.get("ANSICON") or os.environ.get("TERM_PROGRAM"):
+    if sys.platform != "win32":
         return True
     try:
         import ctypes
@@ -68,7 +69,7 @@ def should_use_color(
         return False
     plat = sys.platform if platform is None else platform
     if plat == "win32":
-        return _enable_windows_ansi()
+        return _enable_windows_ansi(env)
     return True
 
 
