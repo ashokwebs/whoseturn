@@ -1,0 +1,564 @@
+2026-12-29T09:57:06.3733443Z ##[group]Run flake8 pwnlib setup.py docs travis --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+2026-12-29T09:57:06.3733920Z [36;1mflake8 pwnlib setup.py docs travis --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics[0m
+2026-12-29T09:57:06.3734511Z [36;1mflake8 examples --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics --ignore='F403,F405'[0m
+2026-12-29T09:57:06.3734923Z [36;1mflake8 pwn --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics --ignore='F401,F403,F405'[0m
+2026-12-29T09:57:06.3766122Z shell: /usr/bin/bash -e {0}
+2026-12-29T09:57:06.3766264Z env:
+2026-12-29T09:57:06.3766417Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-29T09:57:06.3766656Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-12-29T09:57:06.3766890Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-29T09:57:06.3767261Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-29T09:57:06.3767479Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-29T09:57:06.3767704Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-12-29T09:57:06.3767885Z ##[endgroup]
+2026-12-29T09:57:09.3163851Z docs/source/conf.py:19:14: F821 undefined name 'tags'
+2026-12-29T09:57:09.3164350Z docs/source/conf.py:26:1: E402 module level import not at top of file
+2026-12-29T09:57:09.3164612Z docs/source/conf.py:30:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3164861Z docs/source/conf.py:48:1: E402 module level import not at top of file
+2026-12-29T09:57:09.3165098Z docs/source/conf.py:50:1: E302 expected 2 blank lines, found 1
+2026-12-29T09:57:09.3165375Z docs/source/conf.py:58:1: E305 expected 2 blank lines after class or function definition, found 1
+2026-12-29T09:57:09.3165677Z docs/source/conf.py:102:35: E261 at least two spaces before inline comment
+2026-12-29T09:57:09.3165976Z docs/source/conf.py:132:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3166273Z docs/source/conf.py:136:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3166551Z docs/source/conf.py:138:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3166786Z docs/source/conf.py:145:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3167015Z docs/source/conf.py:148:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3167244Z docs/source/conf.py:152:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3167602Z docs/source/conf.py:156:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3167830Z docs/source/conf.py:162:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3168059Z docs/source/conf.py:174:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3168289Z docs/source/conf.py:177:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3168526Z docs/source/conf.py:181:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3168760Z docs/source/conf.py:184:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3168988Z docs/source/conf.py:188:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3169217Z docs/source/conf.py:193:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3169455Z docs/source/conf.py:202:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3169793Z docs/source/conf.py:206:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3170024Z docs/source/conf.py:209:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3170253Z docs/source/conf.py:213:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3170484Z docs/source/conf.py:222:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3170712Z docs/source/conf.py:225:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3170937Z docs/source/conf.py:228:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3171555Z docs/source/conf.py:231:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3171791Z docs/source/conf.py:236:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3172020Z docs/source/conf.py:239:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3172275Z docs/source/conf.py:248:1: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3172557Z docs/source/conf.py:249:1: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3172807Z docs/source/conf.py:249:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3173056Z docs/source/conf.py:251:1: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3173326Z docs/source/conf.py:252:1: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3173670Z docs/source/conf.py:252:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3173953Z docs/source/conf.py:254:1: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3174662Z docs/source/conf.py:255:1: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3174914Z docs/source/conf.py:255:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3175147Z docs/source/conf.py:270:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3175382Z docs/source/conf.py:274:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3175613Z docs/source/conf.py:277:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3175842Z docs/source/conf.py:280:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3176071Z docs/source/conf.py:283:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3176309Z docs/source/conf.py:286:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3176538Z docs/source/conf.py:299:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3176770Z docs/source/conf.py:314:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3177002Z docs/source/conf.py:317:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3177230Z docs/source/conf.py:320:1: E265 block comment should start with '# '
+2026-12-29T09:57:09.3177486Z docs/source/conf.py:325:70: E251 unexpected spaces around keyword / parameter equals
+2026-12-29T09:57:09.3177797Z docs/source/conf.py:325:72: E251 unexpected spaces around keyword / parameter equals
+2026-12-29T09:57:09.3178233Z docs/source/conf.py:325:97: E251 unexpected spaces around keyword / parameter equals
+2026-12-29T09:57:09.3178593Z docs/source/conf.py:325:99: E251 unexpected spaces around keyword / parameter equals
+2026-12-29T09:57:09.3178864Z docs/source/conf.py:331:69: E251 unexpected spaces around keyword / parameter equals
+2026-12-29T09:57:09.3179135Z docs/source/conf.py:331:71: E251 unexpected spaces around keyword / parameter equals
+2026-12-29T09:57:09.3179415Z docs/source/conf.py:331:96: E251 unexpected spaces around keyword / parameter equals
+2026-12-29T09:57:09.3179692Z docs/source/conf.py:331:98: E251 unexpected spaces around keyword / parameter equals
+2026-12-29T09:57:09.3179944Z docs/source/conf.py:335:1: E302 expected 2 blank lines, found 1
+2026-12-29T09:57:09.3180291Z docs/source/conf.py:341:21: E401 multiple imports on one line
+2026-12-29T09:57:09.3180543Z docs/source/conf.py:362:128: E501 line too long (145 > 127 characters)
+2026-12-29T09:57:09.3180763Z docs/source/conf.py:383:31: E201 whitespace after '{'
+2026-12-29T09:57:09.3180957Z docs/source/conf.py:383:43: E203 whitespace before ':'
+2026-12-29T09:57:09.3181149Z docs/source/conf.py:383:50: E202 whitespace before '}'
+2026-12-29T09:57:09.3181418Z docs/source/conf.py:392:1: E305 expected 2 blank lines after class or function definition, found 1
+2026-12-29T09:57:09.3181718Z docs/source/conf.py:403:1: E402 module level import not at top of file
+2026-12-29T09:57:09.3182052Z docs/source/conf.py:405:1: E302 expected 2 blank lines, found 1
+2026-12-29T09:57:09.3182316Z docs/source/conf.py:408:9: E306 expected 1 blank line before a nested definition, found 0
+2026-12-29T09:57:09.3182818Z docs/source/conf.py:424:1: W293 blank line contains whitespace
+2026-12-29T09:57:09.3183152Z docs/source/conf.py:426:1: W293 blank line contains whitespace
+2026-12-29T09:57:09.3183379Z docs/source/conf.py:429:1: E302 expected 2 blank lines, found 1
+2026-12-29T09:57:09.3183657Z docs/source/conf.py:463:1: E305 expected 2 blank lines after class or function definition, found 1
+2026-12-29T09:57:09.3183945Z docs/source/conf.py:471:45: E261 at least two spaces before inline comment
+2026-12-29T09:57:09.3184361Z docs/source/conf.py:473:33: E701 multiple statements on one line (colon)
+2026-12-29T09:57:09.3184614Z docs/source/conf.py:476:30: E261 at least two spaces before inline comment
+2026-12-29T09:57:09.3184861Z docs/source/conf.py:479:26: E261 at least two spaces before inline comment
+2026-12-29T09:57:09.3185097Z docs/source/conf.py:486:9: E301 expected 1 blank line, found 0
+2026-12-29T09:57:09.3185413Z docs/source/conf.py:494:73: E261 at least two spaces before inline comment
+2026-12-29T09:57:09.3185664Z docs/source/conf.py:498:69: E261 at least two spaces before inline comment
+2026-12-29T09:57:09.3185913Z pwnlib/__init__.py:41:1: E402 module level import not at top of file
+2026-12-29T09:57:09.3186182Z pwnlib/abi.py:30:19: E221 multiple spaces before operator
+2026-12-29T09:57:09.3186395Z pwnlib/abi.py:32:27: E221 multiple spaces before operator
+2026-12-29T09:57:09.3186718Z pwnlib/abi.py:33:27: E221 multiple spaces before operator
+2026-12-29T09:57:09.3187072Z pwnlib/abi.py:42:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3187464Z pwnlib/abi.py:43:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3187716Z pwnlib/abi.py:44:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3187969Z pwnlib/abi.py:45:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3188215Z pwnlib/abi.py:46:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3188462Z pwnlib/abi.py:47:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3188714Z pwnlib/abi.py:48:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3188958Z pwnlib/abi.py:49:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3189204Z pwnlib/abi.py:50:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3189538Z pwnlib/abi.py:51:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3189788Z pwnlib/abi.py:52:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3190030Z pwnlib/abi.py:53:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3190275Z pwnlib/abi.py:54:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3190519Z pwnlib/abi.py:55:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3190981Z pwnlib/abi.py:56:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3191232Z pwnlib/abi.py:57:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3191475Z pwnlib/abi.py:58:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3191723Z pwnlib/abi.py:59:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3192067Z pwnlib/abi.py:60:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3192311Z pwnlib/abi.py:61:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3192557Z pwnlib/abi.py:62:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3192809Z pwnlib/abi.py:63:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3193053Z pwnlib/abi.py:64:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3193297Z pwnlib/abi.py:74:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3193542Z pwnlib/abi.py:75:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3193923Z pwnlib/abi.py:76:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3194520Z pwnlib/abi.py:77:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3194763Z pwnlib/abi.py:78:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3195004Z pwnlib/abi.py:79:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3195255Z pwnlib/abi.py:80:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3195502Z pwnlib/abi.py:81:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3195747Z pwnlib/abi.py:82:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3196088Z pwnlib/abi.py:83:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3196330Z pwnlib/abi.py:84:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3196655Z pwnlib/abi.py:85:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3196898Z pwnlib/abi.py:86:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3197146Z pwnlib/abi.py:87:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3197389Z pwnlib/abi.py:88:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3197632Z pwnlib/abi.py:89:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3197941Z pwnlib/abi.py:90:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3198218Z pwnlib/abi.py:91:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3198463Z pwnlib/abi.py:92:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3214794Z pwnlib/abi.py:93:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3215269Z pwnlib/abi.py:94:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3215642Z pwnlib/abi.py:104:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3216041Z pwnlib/abi.py:105:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3216306Z pwnlib/abi.py:106:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3216555Z pwnlib/abi.py:107:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3216910Z pwnlib/abi.py:108:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3217160Z pwnlib/abi.py:109:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3217407Z pwnlib/abi.py:110:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3217655Z pwnlib/abi.py:111:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3217903Z pwnlib/abi.py:112:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3218157Z pwnlib/abi.py:113:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.3218408Z pwnlib/abi.py:114:9: E122 continuation line missing indentation or outdented
+2026-12-29T09:57:09.8748728Z ##[group]Run pip install vermin
+2026-12-29T09:57:09.8748846Z [36;1mpip install vermin[0m
+2026-12-29T09:57:09.8748962Z [36;1mvermin -vvv --no-tips -t=3.10- --violations  ./pwnlib ./pwn[0m
+2026-12-29T09:57:09.8779438Z shell: /usr/bin/bash -e {0}
+2026-12-29T09:57:09.8779490Z env:
+2026-12-29T09:57:09.8779592Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-29T09:57:09.8779703Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-12-29T09:57:09.8779789Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-29T09:57:09.8779876Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-29T09:57:09.8779955Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-29T09:57:09.8780041Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-12-29T09:57:09.8780091Z ##[endgroup]
+2026-12-29T09:57:10.1246112Z Collecting vermin
+2026-12-29T09:57:10.1756004Z   Downloading vermin-1.9.3-py3-none-any.whl.metadata (20 kB)
+2026-12-29T09:57:10.1922753Z Downloading vermin-1.9.3-py3-none-any.whl (109 kB)
+2026-12-29T09:57:10.2379937Z Installing collected packages: vermin
+2026-12-29T09:57:10.3052753Z Successfully installed vermin-1.9.3
+2026-12-29T09:57:10.3683913Z Detecting python files..
+2026-12-29T09:57:10.3893589Z Analyzing 194 files using 4 processes..
+2026-12-29T09:57:11.7808658Z Minimum required versions: 3.10
+2026-12-29T09:57:11.7808924Z Incompatible versions:     2.x
+2026-12-29T09:57:11.7916682Z ##[group]Run pip install -U . --group dev
+2026-12-29T09:57:11.7916899Z [36;1mpip install -U . --group dev[0m
+2026-12-29T09:57:11.7917064Z [36;1mmypy | mypy-baseline filter[0m
+2026-12-29T09:57:11.7946848Z shell: /usr/bin/bash -e {0}
+2026-12-29T09:57:11.7946986Z env:
+2026-12-29T09:57:11.7947135Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-29T09:57:11.7947376Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-12-29T09:57:11.7947603Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-29T09:57:11.7947809Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-29T09:57:11.7948106Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-29T09:57:11.7948320Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-12-29T09:57:11.7960130Z ##[endgroup]
+2026-12-29T09:57:11.9783157Z Processing ./.
+2026-12-29T09:57:11.9802602Z   Installing build dependencies: started
+2026-12-29T09:57:12.5172830Z   Installing build dependencies: finished with status 'done'
+2026-12-29T09:57:12.5178201Z   Getting requirements to build wheel: started
+2026-12-29T09:57:13.9215972Z   Getting requirements to build wheel: finished with status 'done'
+2026-12-29T09:57:13.9221235Z   /tmp/pip-build-env-jmj4w_u9/overlay/lib/python3.10/site-packages/setuptools/dist.py:332: BuildBackendWarning: Normalizing '5.0.0dev' to '5.0.0.dev0'
+2026-12-29T09:57:13.9221654Z     self.metadata.version = self._normalize_version(self.metadata.version)
+2026-12-29T09:57:13.9223328Z   /tmp/pip-build-env-jmj4w_u9/overlay/lib/python3.10/site-packages/setuptools/config/pyprojecttoml.py:72: BuildBackendWarning: `[tool.distutils]` in `pyproject.toml` is still *experimental* and likely to change in future releases.
+2026-12-29T09:57:13.9223922Z     config = read_configuration(filepath, True, ignore_option_errors, dist)
+2026-12-29T09:57:13.9225996Z   /tmp/pip-build-env-jmj4w_u9/overlay/lib/python3.10/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+2026-12-29T09:57:13.9226392Z   !!
+2026-12-29T09:57:13.9226502Z   
+2026-12-29T09:57:13.9226642Z           ********************************************************************************
+2026-12-29T09:57:13.9227049Z           Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+2026-12-29T09:57:13.9227570Z   
+2026-12-29T09:57:13.9227748Z           By 2027-Feb-18, you need to update your project and remove deprecated calls
+2026-12-29T09:57:13.9227980Z           or your builds will no longer be supported.
+2026-12-29T09:57:13.9228144Z   
+2026-12-29T09:57:13.9228405Z           See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-12-29T09:57:13.9228707Z           ********************************************************************************
+2026-12-29T09:57:13.9228985Z   
+2026-12-29T09:57:13.9229086Z   !!
+2026-12-29T09:57:13.9229199Z     corresp(dist, value, root_dir)
+2026-12-29T09:57:13.9229573Z   /tmp/pip-build-env-jmj4w_u9/overlay/lib/python3.10/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: BuildBackendWarning: License classifiers are deprecated.
+2026-12-29T09:57:13.9229930Z   !!
+2026-12-29T09:57:13.9230029Z   
+2026-12-29T09:57:13.9230158Z           ********************************************************************************
+2026-12-29T09:57:13.9230425Z           Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-12-29T09:57:13.9230661Z   
+2026-12-29T09:57:13.9230810Z           License :: OSI Approved :: MIT License
+2026-12-29T09:57:13.9230965Z   
+2026-12-29T09:57:13.9231176Z           See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-12-29T09:57:13.9231460Z           ********************************************************************************
+2026-12-29T09:57:13.9231883Z   
+2026-12-29T09:57:13.9231980Z   !!
+2026-12-29T09:57:13.9232097Z     dist._finalize_license_expression()
+2026-12-29T09:57:13.9232436Z   /tmp/pip-build-env-jmj4w_u9/overlay/lib/python3.10/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+2026-12-29T09:57:13.9232754Z   !!
+2026-12-29T09:57:13.9232849Z   
+2026-12-29T09:57:13.9232979Z           ********************************************************************************
+2026-12-29T09:57:13.9233246Z           Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-12-29T09:57:13.9233475Z   
+2026-12-29T09:57:13.9233595Z           License :: OSI Approved :: MIT License
+2026-12-29T09:57:13.9233822Z   
+2026-12-29T09:57:13.9234032Z           See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-12-29T09:57:13.9234470Z           ********************************************************************************
+2026-12-29T09:57:13.9234636Z   
+2026-12-29T09:57:13.9234730Z   !!
+2026-12-29T09:57:13.9234845Z     self._finalize_license_expression()
+2026-12-29T09:57:13.9236147Z   Preparing metadata (pyproject.toml): started
+2026-12-29T09:57:15.2563687Z   Preparing metadata (pyproject.toml): finished with status 'done'
+2026-12-29T09:57:15.2567486Z   /tmp/pip-build-env-jmj4w_u9/overlay/lib/python3.10/site-packages/setuptools/dist.py:332: BuildBackendWarning: Normalizing '5.0.0dev' to '5.0.0.dev0'
+2026-12-29T09:57:15.2568117Z     self.metadata.version = self._normalize_version(self.metadata.version)
+2026-12-29T09:57:15.2569078Z   /tmp/pip-build-env-jmj4w_u9/overlay/lib/python3.10/site-packages/setuptools/config/pyprojecttoml.py:72: BuildBackendWarning: `[tool.distutils]` in `pyproject.toml` is still *experimental* and likely to change in future releases.
+2026-12-29T09:57:15.2569999Z     config = read_configuration(filepath, True, ignore_option_errors, dist)
+2026-12-29T09:57:15.2570894Z   /tmp/pip-build-env-jmj4w_u9/overlay/lib/python3.10/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+2026-12-29T09:57:15.2571560Z   !!
+2026-12-29T09:57:15.2571729Z   
+2026-12-29T09:57:15.2571952Z           ********************************************************************************
+2026-12-29T09:57:15.2572625Z           Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+2026-12-29T09:57:15.2573210Z   
+2026-12-29T09:57:15.2573486Z           By 2027-Feb-18, you need to update your project and remove deprecated calls
+2026-12-29T09:57:15.2573866Z           or your builds will no longer be supported.
+2026-12-29T09:57:15.2574292Z   
+2026-12-29T09:57:15.2574664Z           See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-12-29T09:57:15.2575158Z           ********************************************************************************
+2026-12-29T09:57:15.2575431Z   
+2026-12-29T09:57:15.2575584Z   !!
+2026-12-29T09:57:15.2575762Z     corresp(dist, value, root_dir)
+2026-12-29T09:57:15.2576389Z   /tmp/pip-build-env-jmj4w_u9/overlay/lib/python3.10/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: BuildBackendWarning: License classifiers are deprecated.
+2026-12-29T09:57:15.2576994Z   !!
+2026-12-29T09:57:15.2577151Z   
+2026-12-29T09:57:15.2577359Z           ********************************************************************************
+2026-12-29T09:57:15.2577806Z           Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-12-29T09:57:15.2578191Z   
+2026-12-29T09:57:15.2578417Z           License :: OSI Approved :: MIT License
+2026-12-29T09:57:15.2578664Z   
+2026-12-29T09:57:15.2579021Z           See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-12-29T09:57:15.2579795Z           ********************************************************************************
+2026-12-29T09:57:15.2580053Z   
+2026-12-29T09:57:15.2580201Z   !!
+2026-12-29T09:57:15.2580391Z     dist._finalize_license_expression()
+2026-12-29T09:57:15.2580952Z   /tmp/pip-build-env-jmj4w_u9/overlay/lib/python3.10/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+2026-12-29T09:57:15.2581382Z   !!
+2026-12-29T09:57:15.2581479Z   
+2026-12-29T09:57:15.2581611Z           ********************************************************************************
+2026-12-29T09:57:15.2581875Z           Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-12-29T09:57:15.2582173Z   
+2026-12-29T09:57:15.2582294Z           License :: OSI Approved :: MIT License
+2026-12-29T09:57:15.2582451Z   
+2026-12-29T09:57:15.2582659Z           See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-12-29T09:57:15.2582994Z           ********************************************************************************
+2026-12-29T09:57:15.2583159Z   
+2026-12-29T09:57:15.2583260Z   !!
+2026-12-29T09:57:15.2583374Z     self._finalize_license_expression()
+2026-12-29T09:57:15.2583737Z   /tmp/pip-build-env-jmj4w_u9/overlay/lib/python3.10/site-packages/setuptools/_distutils/cmd.py:119: BuildBackendWarning: bdist_wheel.universal is deprecated
+2026-12-29T09:57:15.2584244Z   !!
+2026-12-29T09:57:15.2584380Z   
+2026-12-29T09:57:15.2584510Z           ********************************************************************************
+2026-12-29T09:57:15.2584745Z           With Python 2.7 end-of-life, support for building universal wheels
+2026-12-29T09:57:15.2584983Z           (i.e., wheels that support both Python 2 and Python 3)
+2026-12-29T09:57:15.2585169Z           is being obviated.
+2026-12-29T09:57:15.2585351Z           Please discontinue using this option, or if you still need it,
+2026-12-29T09:57:15.2585588Z           file an issue with pypa/setuptools describing your use case.
+2026-12-29T09:57:15.2585771Z   
+2026-12-29T09:57:15.2585952Z           This deprecation is overdue, please update your project and remove deprecated
+2026-12-29T09:57:15.2586189Z           calls to avoid build errors in the future.
+2026-12-29T09:57:15.2586377Z           ********************************************************************************
+2026-12-29T09:57:15.2586546Z   
+2026-12-29T09:57:15.2586641Z   !!
+2026-12-29T09:57:15.2586751Z     self.finalize_options()
+2026-12-29T09:57:15.3203536Z Collecting mypy-baseline
+2026-12-29T09:57:15.3214670Z   Using cached mypy_baseline-0.7.4-py3-none-any.whl.metadata (3.0 kB)
+2026-12-29T09:57:15.4508170Z Collecting mypy
+2026-12-29T09:57:15.5016791Z   Downloading mypy-2.5.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+2026-12-29T09:57:15.5279914Z Collecting types-beautifulsoup4
+2026-12-29T09:57:15.5290088Z   Using cached types_beautifulsoup4-4.12.0.20250516-py3-none-any.whl.metadata (2.3 kB)
+2026-12-29T09:57:15.5554006Z Collecting types-docutils
+2026-12-29T09:57:15.5717324Z   Downloading types_docutils-0.23.2.20261229-py3-none-any.whl.metadata (1.8 kB)
+2026-12-29T09:57:15.5974818Z Collecting types-gdb
+2026-12-29T09:57:15.6105939Z   Downloading types_gdb-16.3.0.20261122-py3-none-any.whl.metadata (2.1 kB)
+2026-12-29T09:57:15.6368896Z Collecting types-paramiko
+2026-12-29T09:57:15.6499627Z   Downloading types_paramiko-5.1.0.20261226-py3-none-any.whl.metadata (1.9 kB)
+2026-12-29T09:57:15.6772231Z Collecting types-psutil
+2026-12-29T09:57:15.6903271Z   Downloading types_psutil-7.2.2.20261223-py3-none-any.whl.metadata (1.8 kB)
+2026-12-29T09:57:15.7144311Z Collecting types-Pygments
+2026-12-29T09:57:15.7269911Z   Downloading types_pygments-2.21.0.20261216-py3-none-any.whl.metadata (2.5 kB)
+2026-12-29T09:57:15.7503990Z Collecting types-pyserial
+2026-12-29T09:57:15.7628786Z   Downloading types_pyserial-3.5.0.20261227-py3-none-any.whl.metadata (1.8 kB)
+2026-12-29T09:57:15.7835092Z Collecting types-PySocks
+2026-12-29T09:57:15.7971992Z   Downloading types_pysocks-1.7.1.20261204-py3-none-any.whl.metadata (1.8 kB)
+2026-12-29T09:57:15.8222191Z Collecting types-python-dateutil
+2026-12-29T09:57:15.8348350Z   Downloading types_python_dateutil-2.9.0.20261223-py3-none-any.whl.metadata (1.9 kB)
+2026-12-29T09:57:15.8646349Z Collecting types-requests
+2026-12-29T09:57:15.8654617Z   Using cached types_requests-2.33.0.20261030-py3-none-any.whl.metadata (2.2 kB)
+2026-12-29T09:57:15.8904150Z Collecting paramiko>=1.15.2 (from pwntools==5.0.0.dev0)
+2026-12-29T09:57:15.8912439Z   Using cached paramiko-5.1.0-py3-none-any.whl.metadata (3.8 kB)
+2026-12-29T09:57:15.9113384Z Collecting mako>=1.0.0 (from pwntools==5.0.0.dev0)
+2026-12-29T09:57:15.9121270Z   Using cached mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+2026-12-29T09:57:15.9301355Z Collecting pyelftools>=0.32 (from pwntools==5.0.0.dev0)
+2026-12-29T09:57:15.9309084Z   Using cached pyelftools-0.33-py3-none-any.whl.metadata (1.0 kB)
+2026-12-29T09:57:15.9605084Z Collecting capstone>=4.0.0 (from pwntools==5.0.0.dev0)
+2026-12-29T09:57:15.9612827Z   Using cached capstone-5.0.9-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.3 kB)
+2026-12-29T09:57:15.9829585Z Collecting ropgadget>=5.3 (from pwntools==5.0.0.dev0)
+2026-12-29T09:57:15.9837291Z   Using cached ropgadget-7.7-py3-none-any.whl.metadata (1.0 kB)
+2026-12-29T09:57:16.0018539Z Collecting pyserial>=2.7 (from pwntools==5.0.0.dev0)
+2026-12-29T09:57:16.0027465Z   Using cached pyserial-3.5-py2.py3-none-any.whl.metadata (1.6 kB)
+2026-12-29T09:57:16.0275551Z Collecting requests>=2.0 (from pwntools==5.0.0.dev0)
+2026-12-29T09:57:16.0283138Z   Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-29T09:57:16.0509927Z Collecting pygments>=2.0 (from pwntools==5.0.0.dev0)
+2026-12-29T09:57:16.0634232Z   Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)
+2026-12-29T09:57:16.0831124Z Collecting pysocks (from pwntools==5.0.0.dev0)
+2026-12-29T09:57:16.0838790Z   Using cached PySocks-1.7.1-py3-none-any.whl.metadata (13 kB)
+2026-12-29T09:57:16.0895499Z Collecting packaging (from pwntools==5.0.0.dev0)
+2026-12-29T09:57:16.0903030Z   Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-29T09:57:16.1371928Z Collecting psutil>=3.3.0 (from pwntools==5.0.0.dev0)
+2026-12-29T09:57:16.1380015Z   Using cached psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+2026-12-29T09:57:16.1585589Z Collecting intervaltree>=3.0 (from pwntools==5.0.0.dev0)
+2026-12-29T09:57:16.1593661Z   Using cached intervaltree-3.2.1-py2.py3-none-any.whl.metadata (12 kB)
+2026-12-29T09:57:16.1786898Z Collecting sortedcontainers (from pwntools==5.0.0.dev0)
+2026-12-29T09:57:16.1795210Z   Using cached sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+2026-12-29T09:57:16.2073849Z Collecting unicorn>=2.0.1 (from pwntools==5.0.0.dev0)
+2026-12-29T09:57:16.2082212Z   Using cached unicorn-2.1.4-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+2026-12-29T09:57:16.2292328Z Collecting rpyc (from pwntools==5.0.0.dev0)
+2026-12-29T09:57:16.2300577Z   Using cached rpyc-6.0.2-py3-none-any.whl.metadata (3.5 kB)
+2026-12-29T09:57:16.2804794Z Collecting colored_traceback (from pwntools==5.0.0.dev0)
+2026-12-29T09:57:16.2812788Z   Using cached colored_traceback-0.4.2-py3-none-any.whl.metadata (4.6 kB)
+2026-12-29T09:57:16.2997859Z Collecting unix-ar (from pwntools==5.0.0.dev0)
+2026-12-29T09:57:16.3006606Z   Using cached unix_ar-0.2.1-py2.py3-none-any.whl.metadata (1.9 kB)
+2026-12-29T09:57:16.3724971Z Collecting backports.zstd>=1.0.0 (from pwntools==5.0.0.dev0)
+2026-12-29T09:57:16.3852703Z   Downloading backports_zstd-1.9.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.8 kB)
+2026-12-29T09:57:16.4089884Z Collecting typing_extensions>=4.6.0 (from mypy)
+2026-12-29T09:57:16.4098671Z   Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-29T09:57:16.4275444Z Collecting mypy_extensions>=1.2.0 (from mypy)
+2026-12-29T09:57:16.4283390Z   Using cached mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)
+2026-12-29T09:57:16.4473992Z Collecting pathspec>=1.0.0 (from mypy)
+2026-12-29T09:57:16.4481926Z   Using cached pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+2026-12-29T09:57:16.4752941Z Collecting tomli>=1.1.0 (from mypy)
+2026-12-29T09:57:16.4761076Z   Using cached tomli-2.5.0-py3-none-any.whl.metadata (10 kB)
+2026-12-29T09:57:16.5718742Z Collecting librt>=0.17.0 (from mypy)
+2026-12-29T09:57:16.5847633Z   Downloading librt-0.17.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (1.3 kB)
+2026-12-29T09:57:16.6252132Z Collecting ast-serialize<1.0.0,>=0.13.1 (from mypy)
+2026-12-29T09:57:16.6260757Z   Using cached ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.4 kB)
+2026-12-29T09:57:16.6480825Z Collecting types-html5lib (from types-beautifulsoup4)
+2026-12-29T09:57:16.6605475Z   Downloading types_html5lib-1.1.11.20261226-py3-none-any.whl.metadata (1.9 kB)
+2026-12-29T09:57:16.7924339Z Collecting cryptography>=47.0.0 (from types-paramiko)
+2026-12-29T09:57:16.8052120Z   Downloading cryptography-51.0.1-cp39-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+2026-12-29T09:57:16.8319249Z Collecting urllib3>=2 (from types-requests)
+2026-12-29T09:57:16.8444356Z   Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+2026-12-29T09:57:16.9127463Z Collecting cffi>=2.0.0 (from cryptography>=47.0.0->types-paramiko)
+2026-12-29T09:57:16.9135886Z   Using cached cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-12-29T09:57:16.9328271Z Collecting pycparser (from cffi>=2.0.0->cryptography>=47.0.0->types-paramiko)
+2026-12-29T09:57:16.9336060Z   Using cached pycparser-3.11-py3-none-any.whl.metadata (8.2 kB)
+2026-12-29T09:57:16.9763447Z Collecting MarkupSafe>=2.0 (from mako>=1.0.0->pwntools==5.0.0.dev0)
+2026-12-29T09:57:16.9771769Z   Using cached markupsafe-3.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-12-29T09:57:17.0111028Z Collecting bcrypt>=3.2 (from paramiko>=1.15.2->pwntools==5.0.0.dev0)
+2026-12-29T09:57:17.0235593Z   Downloading bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl.metadata (6.2 kB)
+2026-12-29T09:57:17.0499900Z Collecting invoke>=2.0 (from paramiko>=1.15.2->pwntools==5.0.0.dev0)
+2026-12-29T09:57:17.0507907Z   Using cached invoke-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+2026-12-29T09:57:17.0758468Z Collecting pynacl>=1.5 (from paramiko>=1.15.2->pwntools==5.0.0.dev0)
+2026-12-29T09:57:17.0767147Z   Using cached pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl.metadata (10.0 kB)
+2026-12-29T09:57:17.1643726Z Collecting charset_normalizer<4,>=2 (from requests>=2.0->pwntools==5.0.0.dev0)
+2026-12-29T09:57:17.1770802Z   Downloading charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-29T09:57:17.2101448Z Collecting idna<4,>=2.5 (from requests>=2.0->pwntools==5.0.0.dev0)
+2026-12-29T09:57:17.2225483Z   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+2026-12-29T09:57:17.2473636Z Collecting certifi>=2023.5.7 (from requests>=2.0->pwntools==5.0.0.dev0)
+2026-12-29T09:57:17.2597666Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-29T09:57:17.3081430Z Collecting plumbum (from rpyc->pwntools==5.0.0.dev0)
+2026-12-29T09:57:17.3090611Z   Using cached plumbum-2.0.2-py3-none-any.whl.metadata (8.5 kB)
+2026-12-29T09:57:17.3307891Z Collecting types-webencodings (from types-html5lib->types-beautifulsoup4)
+2026-12-29T09:57:17.3432599Z   Downloading types_webencodings-0.6.0.20261223-py3-none-any.whl.metadata (1.9 kB)
+2026-12-29T09:57:17.3469244Z Using cached mypy_baseline-0.7.4-py3-none-any.whl (17 kB)
+2026-12-29T09:57:17.3595268Z Downloading mypy-2.5.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (15.3 MB)
+2026-12-29T09:57:17.5229073Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.3/15.3 MB 107.4 MB/s  0:00:00
+2026-12-29T09:57:17.5240276Z Using cached ast_serialize-0.13.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.3 MB)
+2026-12-29T09:57:17.5250611Z Using cached types_beautifulsoup4-4.12.0.20250516-py3-none-any.whl (16 kB)
+2026-12-29T09:57:17.5386358Z Downloading types_docutils-0.23.2.20261229-py3-none-any.whl (92 kB)
+2026-12-29T09:57:17.5543851Z Downloading types_gdb-16.3.0.20261122-py3-none-any.whl (31 kB)
+2026-12-29T09:57:17.5683037Z Downloading types_paramiko-5.1.0.20261226-py3-none-any.whl (37 kB)
+﻿2026-12-29T09:57:17.5825144Z Downloading types_psutil-7.2.2.20261223-py3-none-any.whl (33 kB)
+2026-12-29T09:57:17.5963303Z Downloading types_pygments-2.21.0.20261216-py3-none-any.whl (29 kB)
+2026-12-29T09:57:17.6100282Z Downloading types_pyserial-3.5.0.20261227-py3-none-any.whl (25 kB)
+2026-12-29T09:57:17.6242858Z Downloading types_pysocks-1.7.1.20261204-py3-none-any.whl (9.7 kB)
+2026-12-29T09:57:17.6379794Z Downloading types_python_dateutil-2.9.0.20261223-py3-none-any.whl (18 kB)
+2026-12-29T09:57:17.6400347Z Using cached types_requests-2.33.0.20261030-py3-none-any.whl (21 kB)
+2026-12-29T09:57:17.6525759Z Downloading backports_zstd-1.9.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (496 kB)
+2026-12-29T09:57:17.6556671Z Using cached capstone-5.0.9-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.5 MB)
+2026-12-29T09:57:17.6686127Z Downloading cryptography-51.0.1-cp39-abi3-manylinux_2_34_x86_64.whl (5.0 MB)
+2026-12-29T09:57:17.6967983Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.0/5.0 MB 177.0 MB/s  0:00:00
+2026-12-29T09:57:17.6976355Z Using cached cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (218 kB)
+2026-12-29T09:57:17.6984271Z Using cached intervaltree-3.2.1-py2.py3-none-any.whl (25 kB)
+2026-12-29T09:57:17.7115538Z Downloading librt-0.17.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (604 kB)
+2026-12-29T09:57:17.7150461Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 604.3/604.3 kB 162.0 MB/s  0:00:00
+2026-12-29T09:57:17.7158356Z Using cached mako-1.4.3-py3-none-any.whl (80 kB)
+2026-12-29T09:57:17.7167289Z Using cached markupsafe-3.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (20 kB)
+2026-12-29T09:57:17.7174474Z Using cached mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+2026-12-29T09:57:17.7181452Z Using cached paramiko-5.1.0-py3-none-any.whl (211 kB)
+2026-12-29T09:57:17.7307321Z Downloading bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl (265 kB)
+2026-12-29T09:57:17.7331586Z Using cached invoke-3.0.3-py3-none-any.whl (160 kB)
+2026-12-29T09:57:17.7339129Z Using cached pathspec-1.1.1-py3-none-any.whl (57 kB)
+2026-12-29T09:57:17.7346636Z Using cached psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+2026-12-29T09:57:17.7353834Z Using cached pyelftools-0.33-py3-none-any.whl (201 kB)
+2026-12-29T09:57:17.7480829Z Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
+2026-12-29T09:57:17.7521977Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 344.1 MB/s  0:00:00
+2026-12-29T09:57:17.7529853Z Using cached pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl (1.4 MB)
+2026-12-29T09:57:17.7540446Z Using cached pyserial-3.5-py2.py3-none-any.whl (90 kB)
+2026-12-29T09:57:17.7547906Z Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-29T09:57:17.7674699Z Downloading charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+2026-12-29T09:57:17.8285666Z Downloading idna-3.22-py3-none-any.whl (70 kB)
+2026-12-29T09:57:17.8424529Z Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+2026-12-29T09:57:17.8563894Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-29T09:57:17.8587489Z Using cached ropgadget-7.7-py3-none-any.whl (32 kB)
+2026-12-29T09:57:17.8595106Z Using cached tomli-2.5.0-py3-none-any.whl (14 kB)
+2026-12-29T09:57:17.8602183Z Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-29T09:57:17.8609806Z Using cached unicorn-2.1.4-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.4 MB)
+2026-12-29T09:57:17.8659379Z Using cached colored_traceback-0.4.2-py3-none-any.whl (5.5 kB)
+2026-12-29T09:57:17.8666585Z Using cached packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-29T09:57:17.8673767Z Using cached pycparser-3.11-py3-none-any.whl (51 kB)
+2026-12-29T09:57:17.8680912Z Using cached PySocks-1.7.1-py3-none-any.whl (16 kB)
+2026-12-29T09:57:17.8687805Z Using cached rpyc-6.0.2-py3-none-any.whl (74 kB)
+2026-12-29T09:57:17.8695212Z Using cached plumbum-2.0.2-py3-none-any.whl (168 kB)
+2026-12-29T09:57:17.8702487Z Using cached sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+2026-12-29T09:57:17.8827058Z Downloading types_html5lib-1.1.11.20261226-py3-none-any.whl (24 kB)
+2026-12-29T09:57:17.9833526Z Downloading types_webencodings-0.6.0.20261223-py3-none-any.whl (8.6 kB)
+2026-12-29T09:57:17.9854271Z Using cached unix_ar-0.2.1-py2.py3-none-any.whl (6.5 kB)
+2026-12-29T09:57:18.0564215Z Building wheels for collected packages: pwntools
+2026-12-29T09:57:18.0570589Z   Building wheel for pwntools (pyproject.toml): started
+2026-12-29T09:57:22.4331008Z   Building wheel for pwntools (pyproject.toml): finished with status 'done'
+2026-12-29T09:57:22.4336895Z   /tmp/pip-build-env-jmj4w_u9/overlay/lib/python3.10/site-packages/setuptools/dist.py:332: BuildBackendWarning: Normalizing '5.0.0dev' to '5.0.0.dev0'
+2026-12-29T09:57:22.4337318Z     self.metadata.version = self._normalize_version(self.metadata.version)
+2026-12-29T09:57:22.4338087Z   /tmp/pip-build-env-jmj4w_u9/overlay/lib/python3.10/site-packages/setuptools/config/pyprojecttoml.py:72: BuildBackendWarning: `[tool.distutils]` in `pyproject.toml` is still *experimental* and likely to change in future releases.
+2026-12-29T09:57:22.4338675Z     config = read_configuration(filepath, True, ignore_option_errors, dist)
+2026-12-29T09:57:22.4339769Z   /tmp/pip-build-env-jmj4w_u9/overlay/lib/python3.10/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `project.license` as a TOML table is deprecated
+2026-12-29T09:57:22.4340171Z   !!
+2026-12-29T09:57:22.4340288Z   
+2026-12-29T09:57:22.4340424Z           ********************************************************************************
+2026-12-29T09:57:22.4340826Z           Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+2026-12-29T09:57:22.4341299Z   
+2026-12-29T09:57:22.4341469Z           By 2027-Feb-18, you need to update your project and remove deprecated calls
+2026-12-29T09:57:22.4341700Z           or your builds will no longer be supported.
+2026-12-29T09:57:22.4341854Z   
+2026-12-29T09:57:22.4342086Z           See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-12-29T09:57:22.4342371Z           ********************************************************************************
+2026-12-29T09:57:22.4342620Z   
+2026-12-29T09:57:22.4342715Z   !!
+2026-12-29T09:57:22.4342827Z     corresp(dist, value, root_dir)
+2026-12-29T09:57:22.4343207Z   /tmp/pip-build-env-jmj4w_u9/overlay/lib/python3.10/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: BuildBackendWarning: License classifiers are deprecated.
+2026-12-29T09:57:22.4343564Z   !!
+2026-12-29T09:57:22.4343656Z   
+2026-12-29T09:57:22.4343793Z           ********************************************************************************
+2026-12-29T09:57:22.4344190Z           Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-12-29T09:57:22.4344489Z   
+2026-12-29T09:57:22.4344641Z           License :: OSI Approved :: MIT License
+2026-12-29T09:57:22.4344795Z   
+2026-12-29T09:57:22.4345005Z           See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-12-29T09:57:22.4345277Z           ********************************************************************************
+2026-12-29T09:57:22.4345444Z   
+2026-12-29T09:57:22.4345546Z   !!
+2026-12-29T09:57:22.4345658Z     dist._finalize_license_expression()
+2026-12-29T09:57:22.4346274Z   /tmp/pip-build-env-jmj4w_u9/overlay/lib/python3.10/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+2026-12-29T09:57:22.4346593Z   !!
+2026-12-29T09:57:22.4346692Z   
+2026-12-29T09:57:22.4346818Z           ********************************************************************************
+2026-12-29T09:57:22.4347076Z           Please consider removing the following classifiers in favor of a SPDX license expression:
+2026-12-29T09:57:22.4347368Z   
+2026-12-29T09:57:22.4347490Z           License :: OSI Approved :: MIT License
+2026-12-29T09:57:22.4347634Z   
+2026-12-29T09:57:22.4347843Z           See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+2026-12-29T09:57:22.4348115Z           ********************************************************************************
+2026-12-29T09:57:22.4348342Z   
+2026-12-29T09:57:22.4348435Z   !!
+2026-12-29T09:57:22.4348544Z     self._finalize_license_expression()
+2026-12-29T09:57:22.4348901Z   /tmp/pip-build-env-jmj4w_u9/overlay/lib/python3.10/site-packages/setuptools/_distutils/cmd.py:119: BuildBackendWarning: bdist_wheel.universal is deprecated
+2026-12-29T09:57:22.4349240Z   !!
+2026-12-29T09:57:22.4349335Z   
+2026-12-29T09:57:22.4349460Z           ********************************************************************************
+2026-12-29T09:57:22.4349686Z           With Python 2.7 end-of-life, support for building universal wheels
+2026-12-29T09:57:22.4349921Z           (i.e., wheels that support both Python 2 and Python 3)
+2026-12-29T09:57:22.4350104Z           is being obviated.
+2026-12-29T09:57:22.4350284Z           Please discontinue using this option, or if you still need it,
+2026-12-29T09:57:22.4350511Z           file an issue with pypa/setuptools describing your use case.
+2026-12-29T09:57:22.4350688Z   
+2026-12-29T09:57:22.4350857Z           This deprecation is overdue, please update your project and remove deprecated
+2026-12-29T09:57:22.4351093Z           calls to avoid build errors in the future.
+2026-12-29T09:57:22.4351278Z           ********************************************************************************
+2026-12-29T09:57:22.4351441Z   
+2026-12-29T09:57:22.4351538Z   !!
+2026-12-29T09:57:22.4351647Z     self.finalize_options()
+2026-12-29T09:57:22.4421188Z   Created wheel for pwntools: filename=pwntools-5.0.0.dev0-py2.py3-none-any.whl size=14069782 sha256=ca3730241ba50ae419005f23162626e41777451e18392f1361f73cc62cc0a044
+2026-12-29T09:57:22.4422007Z   Stored in directory: /tmp/pip-ephem-wheel-cache-eje8leg1/wheels/92/17/de/39203cd5acf1222f48b9c77abb883bcc8712301b1a8cc500e1
+2026-12-29T09:57:22.4717538Z Successfully built pwntools
+2026-12-29T09:57:22.5479714Z Installing collected packages: sortedcontainers, pyserial, urllib3, unix-ar, unicorn, typing_extensions, types-webencodings, types-python-dateutil, types-PySocks, types-pyserial, types-Pygments, types-psutil, types-gdb, types-docutils, tomli, pysocks, pygments, pyelftools, pycparser, psutil, pathspec, packaging, mypy_extensions, mypy-baseline, MarkupSafe, invoke, intervaltree, idna, charset_normalizer, certifi, capstone, bcrypt, backports.zstd, ast-serialize, types-requests, types-html5lib, ropgadget, requests, plumbum, mako, librt, colored_traceback, cffi, types-beautifulsoup4, rpyc, pynacl, mypy, cryptography, types-paramiko, paramiko, pwntools
+2026-12-29T09:57:26.1156316Z 
+2026-12-29T09:57:26.1197105Z Successfully installed MarkupSafe-3.0.4 ast-serialize-0.13.1 backports.zstd-1.9.0 bcrypt-5.1.0 capstone-5.0.9 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 colored_traceback-0.4.2 cryptography-51.0.1 idna-3.22 intervaltree-3.2.1 invoke-3.0.3 librt-0.17.0 mako-1.4.3 mypy-2.5.0 mypy-baseline-0.7.4 mypy_extensions-1.2.0 packaging-26.4 paramiko-5.1.0 pathspec-1.1.1 plumbum-2.0.2 psutil-7.2.2 pwntools-5.0.0.dev0 pycparser-3.11 pyelftools-0.33 pygments-2.21.1 pynacl-1.6.2 pyserial-3.5 pysocks-1.7.1 requests-2.34.2 ropgadget-7.7 rpyc-6.0.2 sortedcontainers-2.4.0 tomli-2.5.0 types-PySocks-1.7.1.20261204 types-Pygments-2.21.0.20261216 types-beautifulsoup4-4.12.0.20250516 types-docutils-0.23.2.20261229 types-gdb-16.3.0.20261122 types-html5lib-1.1.11.20261226 types-paramiko-5.1.0.20261226 types-psutil-7.2.2.20261223 types-pyserial-3.5.0.20261227 types-python-dateutil-2.9.0.20261223 types-requests-2.33.0.20261030 types-webencodings-0.6.0.20261223 typing_extensions-4.16.0 unicorn-2.1.4 unix-ar-0.2.1 urllib3-2.8.1
+2026-12-29T09:57:28.7546684Z pwnlib/util/packing.py:1188: error: Too many arguments for "read" of "_IOBase"  [call-arg]
+2026-12-29T09:57:28.7547234Z pwnlib/util/packing.py:1195: error: Too many arguments for "read" of "_IOBase"  [call-arg]
+2026-12-29T09:57:28.7547551Z pwnlib/util/packing.py:1223: error: Too many arguments for "read" of "_IOBase"  [call-arg]
+2026-12-29T09:57:28.7547819Z Found 67 errors in 8 files (checked 211 source files)
+2026-12-29T09:57:28.7547951Z 
+2026-12-29T09:57:28.7548082Z total errors:
+2026-12-29T09:57:28.7548464Z   fixed: [32m0[0m
+2026-12-29T09:57:28.7548598Z   new: [31m3[0m
+2026-12-29T09:57:28.7548753Z   unresolved: [94m70[0m
+2026-12-29T09:57:28.7548846Z 
+2026-12-29T09:57:28.7548901Z errors by error code:
+2026-12-29T09:57:28.7549072Z   name-defined             [94m 34[0m
+2026-12-29T09:57:28.7549249Z   attr-defined             [94m 14[0m
+2026-12-29T09:57:28.7549418Z   var-annotated            [94m  6[0m
+2026-12-29T09:57:28.7549584Z   note                     [94m  6[0m
+2026-12-29T09:57:28.7549780Z   call-arg                 [94m  3[0m [31m +3[0m
+2026-12-29T09:57:28.7549972Z   arg-type                 [94m  3[0m
+2026-12-29T09:57:28.7550145Z   operator                 [94m  2[0m
+2026-12-29T09:57:28.7550309Z   misc                     [94m  2[0m
+2026-12-29T09:57:28.7550475Z   union-attr               [94m  1[0m
+2026-12-29T09:57:28.7550642Z   return-value             [94m  1[0m
+2026-12-29T09:57:28.7550809Z   no-redef                 [94m  1[0m
+2026-12-29T09:57:28.7550908Z 
+2026-12-29T09:57:28.7551029Z     ┌────────────────────────────────────────────┄┄
+2026-12-29T09:57:28.7551266Z     │ [31mYour changes introduced new violations.[0m
+2026-12-29T09:57:28.7551514Z     │ Please, resolve the violations above before moving forward.
+2026-12-29T09:57:28.7551726Z     │ Mypy is your friend.
+2026-12-29T09:57:28.7551909Z     └────────────────────────────────────────────┄┄
+2026-12-29T09:57:28.7552020Z 
+2026-12-29T09:57:28.7624610Z ##[error]Process completed with exit code 3.
+2026-12-29T09:57:28.7752971Z Post job cleanup.
+2026-12-29T09:57:28.8335966Z [command]/usr/bin/git version
+2026-12-29T09:57:28.8367238Z git version 2.56.1
+2026-12-29T09:57:28.8387784Z Temporarily overriding HOME='/home/runner/work/_temp/c0cad343-90db-4403-9904-d4137276eaa0' before making global git config changes
+2026-12-29T09:57:28.8388431Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-29T09:57:28.8391006Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pwntools/pwntools
+2026-12-29T09:57:28.8442755Z Removing SSH command configuration
+2026-12-29T09:57:28.8447324Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-29T09:57:28.8477323Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-29T09:57:28.8702037Z Removing HTTP extra header
+2026-12-29T09:57:28.8705384Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-29T09:57:28.8731648Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-29T09:57:28.8941607Z Removing includeIf entries pointing to credentials config files
+2026-12-29T09:57:28.8946003Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-29T09:57:28.8971229Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-29T09:57:28.9403782Z Cleaning up orphan processes

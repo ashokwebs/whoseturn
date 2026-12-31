@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whoseturn"
+version = "0.1.0"
+description = "Find out whether failing PR checks are yours to fix, with proof."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Ashok", email = "225555565+ashokwebs@users.noreply.github.com"},
+]
+keywords = ["github", "pull-requests", "ci", "cli", "github-actions"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Version Control :: Git",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/ashokwebs/whoseturn"
+Repository = "https://github.com/ashokwebs/whoseturn"
+Issues = "https://github.com/ashokwebs/whoseturn/issues"
+
+[project.scripts]
+whoseturn = "whoseturn.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["whoseturn*"]

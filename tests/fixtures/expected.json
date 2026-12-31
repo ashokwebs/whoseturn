@@ -1,0 +1,10 @@
+{
+  "AnjaniBeesu_VISOR_78":      {"verdict": "not_yours", "reasons": ["preview_needs_team_approval"]},
+  "Gallopsled_pwntools_2848":  {"verdict": "not_yours", "reasons": ["same_error_on_other_prs"]},
+  "django-cms_django-cms_9057":{"verdict": "not_yours", "reasons": ["workflow_could_not_start"]},
+  "fortra_impacket_2436":      {"verdict": "not_yours", "reasons": ["workflow_could_not_start", "maintainer_must_start_checks"]},
+  "nabla-c0d3_sslyze_768":     {"verdict": "waiting",   "reasons": ["maintainer_must_start_checks"]},
+  "strands-agents_shell_507":  {"verdict": "waiting",   "reasons": ["maintainer_must_start_checks", "waiting_for_environment_approval"]},
+  "mitmproxy_mitmproxy_8775":  {"verdict": "green",     "reasons": ["waiting_for_review"]},
+  "erocarrera_pefile_771":     {"verdict": "green",     "reasons": ["approved_waiting_for_merge"]}
+}
