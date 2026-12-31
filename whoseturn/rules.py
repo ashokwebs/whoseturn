@@ -28,8 +28,22 @@ VERDICT_LABELS: dict[str, str] = {
     "green": "ALL GOOD",
 }
 
+ISSUE_VERDICT_ORDER: tuple[str, ...] = (
+    "assigned_to_you",
+    "your_turn",
+    "waiting",
+    "assigned_to_other",
+)
+
+ISSUE_VERDICT_LABELS: dict[str, str] = {
+    "assigned_to_you": "ISSUES ASSIGNED TO YOU",
+    "your_turn": "ISSUES — YOUR TURN",
+    "waiting": "ISSUES WAITING FOR A MAINTAINER",
+    "assigned_to_other": "ISSUES ASSIGNED TO OTHERS",
+}
+
 _ACTIONS_RUN_RE = re.compile(r"^/[^/]+/[^/]+/actions/runs/(\d+)(?:/|$)")
-_PR_URL_REPO_RE = re.compile(r"^/([^/]+/[^/]+)/pull/\d+")
+_PR_URL_REPO_RE = re.compile(r"^/([^/]+/[^/]+)/(?:pull|issues)/\d+")
 _DECISION_STATES = {"CHANGES_REQUESTED", "APPROVED", "DISMISSED"}
 _WORKFLOW_LOOKBACK = timedelta(days=14)
 _MAX_COMPARISON_RUNS = 5
@@ -59,6 +73,22 @@ class PullAnalysis:
     verdict: str
     reasons: list[str]
     findings: list[Finding]
+    notes: list[str] = field(default_factory=list)
+
+
+@dataclass
+class IssueAnalysis:
+    """Verdict and next-step guidance for an open GitHub issue."""
+
+    repo: str
+    number: int
+    title: str
+    url: str
+    verdict: str
+    reason: str
+    message: str
+    next_hint: str
+    assignees: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
 
 
@@ -769,5 +799,153 @@ def analyze_pull_request(
         verdict=verdict,
         reasons=reasons,
         findings=findings,
+        notes=notes,
+    )
+
+
+def repo_from_issue(issue: dict[str, Any]) -> str:
+    """Infer owner/repo from a GitHub issue payload."""
+    repo_url = str(issue.get("repository_url") or "")
+    if "/repos/" in repo_url:
+        return repo_url.split("/repos/", 1)[1].strip("/")
+    html_url = str(issue.get("html_url") or "")
+    match = _PR_URL_REPO_RE.match(urlsplit(html_url).path)
+    if match:
+        return match.group(1)
+    return ""
+
+
+def analyze_issue(
+    issue: dict[str, Any],
+    comments: list[dict[str, Any]],
+    username: str,
+    open_pr_repos: set[str] | None = None,
+) -> IssueAnalysis:
+    """Evaluate whose turn an open GitHub issue is (no network calls)."""
+    repo = repo_from_issue(issue)
+    number = int(issue.get("number") or 0)
+    title = str(issue.get("title") or "")
+    url = str(issue.get("html_url") or "")
+    author = str(((issue.get("user") or {}).get("login")) or "")
+    assignees = [
+        str(a.get("login"))
+        for a in (issue.get("assignees") or [])
+        if a and a.get("login")
+    ]
+    user_low = username.lower()
+    is_assigned_to_user = any(a.lower() == user_low for a in assignees)
+    is_author = author.lower() == user_low
+
+    human_comments = sorted(
+        (c for c in comments if not _is_bot_user(c.get("user"))),
+        key=lambda c: str(c.get("created_at") or ""),
+    )
+    last_login = (
+        str(((human_comments[-1].get("user") or {}).get("login")) or "")
+        if human_comments
+        else ""
+    )
+    notes: list[str] = []
+    if last_login and last_login.lower() != user_low:
+        notes.append(f"{last_login} commented last")
+
+    if is_assigned_to_user:
+        if open_pr_repos and repo in open_pr_repos:
+            notes.append("you have an open PR in this repo")
+            next_hint = "Next: finish your open PR or make sure it links/closes this issue."
+        else:
+            next_hint = "Next: this issue is assigned to you — write your fix and open a pull request."
+        return IssueAnalysis(
+            repo=repo,
+            number=number,
+            title=title,
+            url=url,
+            verdict="assigned_to_you",
+            reason="assigned_to_you",
+            message="Assigned to you.",
+            next_hint=next_hint,
+            assignees=assignees,
+            notes=notes,
+        )
+
+    if assignees:
+        return IssueAnalysis(
+            repo=repo,
+            number=number,
+            title=title,
+            url=url,
+            verdict="assigned_to_other",
+            reason="assigned_to_other",
+            message=f"Assigned to {', '.join(assignees)}.",
+            next_hint="Next: someone else is already assigned to this issue — check before starting work.",
+            assignees=assignees,
+            notes=notes,
+        )
+
+    if is_author:
+        if last_login and last_login.lower() != user_low:
+            return IssueAnalysis(
+                repo=repo,
+                number=number,
+                title=title,
+                url=url,
+                verdict="your_turn",
+                reason="maintainer_replied_on_your_issue",
+                message=f"{last_login} replied on the issue you opened.",
+                next_hint="Next: read their reply and respond (they may have accepted it or asked for info).",
+                assignees=assignees,
+                notes=notes,
+            )
+        return IssueAnalysis(
+            repo=repo,
+            number=number,
+            title=title,
+            url=url,
+            verdict="waiting",
+            reason="waiting_for_issue_triage",
+            message="You opened this issue — waiting for a maintainer to accept or label it.",
+            next_hint="Next: wait for a maintainer to review it, or comment if you plan to work on it.",
+            assignees=assignees,
+            notes=notes,
+        )
+
+    if last_login and last_login.lower() == user_low:
+        return IssueAnalysis(
+            repo=repo,
+            number=number,
+            title=title,
+            url=url,
+            verdict="waiting",
+            reason="waiting_for_assignment",
+            message="Unassigned — waiting for a maintainer to assign this issue to you.",
+            next_hint="Next: wait for a maintainer to assign you before starting work.",
+            assignees=assignees,
+            notes=notes,
+        )
+
+    if last_login:
+        return IssueAnalysis(
+            repo=repo,
+            number=number,
+            title=title,
+            url=url,
+            verdict="waiting",
+            reason="unassigned_other_commented",
+            message=f"Unassigned — {last_login} commented last.",
+            next_hint="Next: open the issue link to see if a maintainer replied or asked you a question.",
+            assignees=assignees,
+            notes=notes,
+        )
+
+    return IssueAnalysis(
+        repo=repo,
+        number=number,
+        title=title,
+        url=url,
+        verdict="waiting",
+        reason="unassigned_mentioned",
+        message="Unassigned (you were mentioned on this issue).",
+        next_hint="Next: open the issue link to check if any action is needed from you.",
+        assignees=assignees,
         notes=notes,
     )

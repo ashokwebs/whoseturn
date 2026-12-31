@@ -8,7 +8,7 @@ import unittest
 
 from whoseturn.__main__ import main
 from whoseturn.github import CheckResult, GhAuthError, PrError, RateLimitError
-from whoseturn.rules import Finding, PullAnalysis
+from whoseturn.rules import Finding, IssueAnalysis, PullAnalysis
 from whoseturn.show import format_json, format_text, should_use_color
 
 
@@ -23,7 +23,7 @@ class _StubClient:
         self._exc = exc
         self.last_calls: list[tuple[list[str], str | None]] = []
 
-    def check_targets(self, raw_targets, repo_filter=None, on_progress=None):
+    def check_targets(self, raw_targets, repo_filter=None, on_progress=None, **kwargs):
         self.last_calls.append((list(raw_targets), repo_filter))
         if self._exc is not None:
             raise self._exc
@@ -75,7 +75,27 @@ class ShowAndCliTests(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertEqual(stub.last_calls, [([], "acme/app")])
         self.assertIn("2 checks are still running.", out2.getvalue())
-        self.assertIn("Checking PRs (1/1): acme/app#3", tty_err.getvalue())
+        self.assertIn("Checking (1/1): acme/app#3", tty_err.getvalue())
+
+    def test_issue_formatting_and_json_output(self) -> None:
+        iss = IssueAnalysis(
+            repo="acme/app",
+            number=10,
+            title="Fix bug",
+            url="https://github.com/acme/app/issues/10",
+            verdict="assigned_to_you",
+            reason="assigned_to_you",
+            message="Assigned to you.",
+            next_hint="Next: write your fix.",
+            assignees=["alice"],
+        )
+        res = CheckResult(analyses=[], errors=[], issues=[iss])
+        text = format_text(res, use_color=False)
+        self.assertIn("ISSUES ASSIGNED TO YOU (1)", text)
+        self.assertIn("Assigned to you.", text)
+        self.assertIn("Next: write your fix.", text)
+        data = json.loads(format_json(res))
+        self.assertEqual(data["issues"][0]["verdict"], "assigned_to_you")
 
     def test_waiting_links_capped_but_not_yours_shows_all_proof(self) -> None:
         waiting_pr = PullAnalysis(

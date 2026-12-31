@@ -14,6 +14,7 @@ from whoseturn.github import (
     GhAuthError,
     GhNotFoundError,
     GitHubClient,
+    IssueTarget,
     PrTarget,
     RateLimitError,
     parse_repo_filter,
@@ -48,6 +49,9 @@ class GitHubClientTests(unittest.TestCase):
 
         t1_sub = parse_target("https://github.com/Gallopsled/pwntools/pull/2848/checks")
         self.assertEqual(t1_sub, PrTarget("Gallopsled", "pwntools", 2848))
+
+        t_issue = parse_target("https://github.com/AnjaniBeesu/VISOR/issues/37")
+        self.assertEqual(t_issue, IssueTarget("AnjaniBeesu", "VISOR", 37))
 
         t2 = parse_target("owner/repo#123")
         self.assertEqual(t2, PrTarget("owner", "repo", 123))
@@ -86,6 +90,64 @@ class GitHubClientTests(unittest.TestCase):
         client2 = GitHubClient(runner=unauth_token_runner, use_http_pool=True)
         with self.assertRaises(GhAuthError):
             client2.get_current_user_login()
+
+    def test_search_and_analyze_issues_uses_last_comment_page(self) -> None:
+        seen_eps: list[str] = []
+
+        def runner(cmd, **kwargs):
+            ep = cmd[-1]
+            seen_eps.append(ep)
+            if ep == "user":
+                return subprocess.CompletedProcess(cmd, 0, stdout=_http_ok({"login": "alice"}), stderr="")
+            if ep.startswith("search/issues?q=is%3Apr"):
+                return subprocess.CompletedProcess(cmd, 0, stdout=_http_ok({"items": []}), stderr="")
+            if ep.startswith("search/issues?q=is%3Aissue"):
+                return subprocess.CompletedProcess(
+                    cmd,
+                    0,
+                    stdout=_http_ok(
+                        {
+                            "items": [
+                                {
+                                    "number": 5,
+                                    "title": "Long thread",
+                                    "html_url": "https://github.com/acme/app/issues/5",
+                                    "repository_url": "https://api.github.com/repos/acme/app",
+                                    "user": {"login": "bob"},
+                                    "assignees": [{"login": "alice"}],
+                                    "comments": 250,
+                                },
+                                {
+                                    "number": 6,
+                                    "title": "Taken",
+                                    "html_url": "https://github.com/acme/app/issues/6",
+                                    "repository_url": "https://api.github.com/repos/acme/app",
+                                    "user": {"login": "bob"},
+                                    "assignees": [{"login": "carol"}],
+                                    "comments": 10,
+                                },
+                            ]
+                        }
+                    ),
+                    stderr="",
+                )
+            if ep == "repos/acme/app/issues/5/comments?per_page=100&page=3":
+                return subprocess.CompletedProcess(
+                    cmd,
+                    0,
+                    stdout=_http_ok([{"created_at": "2026-12-30T10:00:00Z", "user": {"login": "bob", "type": "User"}}]),
+                    stderr="",
+                )
+            raise AssertionError(f"Unexpected endpoint: {ep}")
+
+        client = GitHubClient(runner=runner)
+        res = client.check_targets([])
+        self.assertEqual(len(res.issues), 2)
+        self.assertEqual(res.issues[0].verdict, "assigned_to_you")
+        self.assertEqual(res.issues[1].verdict, "assigned_to_other")
+        # Issue #6 (assigned to someone else) should not fetch comments at all; #5 fetches page 3 only.
+        self.assertIn("repos/acme/app/issues/5/comments?per_page=100&page=3", seen_eps)
+        self.assertFalse(any("issues/6/comments" in ep for ep in seen_eps))
 
     def test_gh_missing_raises_clear_error(self) -> None:
         def missing_runner(cmd, **kwargs):

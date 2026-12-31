@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 import gzip
 import http.client
@@ -22,10 +22,13 @@ from urllib.parse import quote, urlsplit
 from whoseturn.logs import LogParseResult, parse_job_log
 from whoseturn.rules import (
     Finding,
+    IssueAnalysis,
     PullAnalysis,
+    analyze_issue,
     analyze_pull_request,
     compare_job_errors,
     parse_iso_timestamp,
+    repo_from_issue,
     select_comparison_runs,
 )
 
@@ -33,6 +36,9 @@ MAX_CONCURRENT_REQUESTS = 6
 _LINK_NEXT_RE = re.compile(r'<([^>]+)>;\s*rel="next"')
 _PR_TARGET_URL_RE = re.compile(
     r"^https?://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)/pull/(\d+)(?:[/?#].*)?$"
+)
+_ISSUE_TARGET_URL_RE = re.compile(
+    r"^https?://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)/issues/(\d+)(?:[/?#].*)?$"
 )
 _PR_TARGET_SHORT_RE = re.compile(r"^([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)#(\d+)$")
 _REPO_FILTER_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
@@ -82,8 +88,21 @@ class PrTarget:
 
 
 @dataclass
+class IssueTarget:
+    """Explicit GitHub issue reference."""
+
+    owner: str
+    repo: str
+    number: int
+
+    @property
+    def label(self) -> str:
+        return f"{self.owner}/{self.repo}#{self.number}"
+
+
+@dataclass
 class PrError:
-    """A PR that could not be checked."""
+    """A PR or issue that could not be checked."""
 
     target: str
     reason: str
@@ -91,10 +110,11 @@ class PrError:
 
 @dataclass
 class CheckResult:
-    """Complete result of checking all requested PRs."""
+    """Complete result of checking all requested PRs and issues."""
 
     analyses: list[PullAnalysis]
     errors: list[PrError]
+    issues: list[IssueAnalysis] = field(default_factory=list)
 
 
 def format_rate_limit_message(reset_at: int | None) -> str:
@@ -119,8 +139,8 @@ def parse_repo_filter(raw: str) -> str:
     return value
 
 
-def parse_target(raw: str) -> PrTarget | str:
-    """Parse a CLI target into a PrTarget or a GitHub username.
+def parse_target(raw: str) -> PrTarget | IssueTarget | str:
+    """Parse a CLI target into a PrTarget, IssueTarget, or a GitHub username.
 
     Raises ValueError for invalid target syntax.
     """
@@ -128,13 +148,16 @@ def parse_target(raw: str) -> PrTarget | str:
     m_url = _PR_TARGET_URL_RE.match(value)
     if m_url:
         return PrTarget(m_url.group(1), m_url.group(2), int(m_url.group(3)))
+    m_issue = _ISSUE_TARGET_URL_RE.match(value)
+    if m_issue:
+        return IssueTarget(m_issue.group(1), m_issue.group(2), int(m_issue.group(3)))
     m_short = _PR_TARGET_SHORT_RE.match(value)
     if m_short:
         return PrTarget(m_short.group(1), m_short.group(2), int(m_short.group(3)))
     if _USER_TARGET_RE.match(value):
         return value
     raise ValueError(
-        f"Invalid target {raw!r}. Expected a username, owner/repo#123, or a GitHub PR URL."
+        f"Invalid target {raw!r}. Expected a username, owner/repo#123, or a GitHub PR/issue URL."
     )
 
 
@@ -241,6 +264,7 @@ class GitHubClient:
             self._use_http = use_http_pool
         self._token_lock = threading.Lock()
         self._token: str | None = None
+        self._current_user: str | None = None
         self._conn_pool: queue.LifoQueue[http.client.HTTPSConnection] = queue.LifoQueue()
 
     def close(self) -> None:
@@ -615,11 +639,16 @@ class GitHubClient:
             return None
 
     def get_current_user_login(self) -> str:
-        """Return the authenticated GitHub user's login."""
+        """Return the authenticated GitHub user's login (cached per client)."""
+        with self._cache_lock:
+            if self._current_user:
+                return self._current_user
         data = self.get_json("user")
         login = data.get("login")
         if not login:
             raise GhAuthError("Could not determine authenticated GitHub user. Run `gh auth login`.")
+        with self._cache_lock:
+            self._current_user = str(login)
         return str(login)
 
     def search_open_prs(
@@ -642,6 +671,88 @@ class GitHubClient:
             if isinstance(parsed, PrTarget):
                 targets.append(parsed)
         return targets
+
+    def search_open_issues(
+        self, username: str | None = None, repo_filter: str | None = None
+    ) -> tuple[str, list[dict[str, Any]]]:
+        """List open issues involving username (authored, assigned, or commented)."""
+        user = username or self.get_current_user_login()
+        q_parts = ["is:issue", "is:open", f"involves:{user}"]
+        if repo_filter:
+            q_parts.append(f"repo:{parse_repo_filter(repo_filter)}")
+        query = quote(" ".join(q_parts), safe="")
+        items = self.get_paginated(f"search/issues?q={query}", list_key="items")
+        return user, items
+
+    def get_issue_last_comments(
+        self, owner: str, repo: str, number: int, total_comments: int
+    ) -> list[dict[str, Any]]:
+        """Fetch only the last page of comments for an issue (1 request)."""
+        if total_comments <= 0:
+            return []
+        last_page = ((total_comments - 1) // 100) + 1
+        data = self.get_json(
+            f"repos/{owner}/{repo}/issues/{number}/comments?per_page=100&page={last_page}"
+        )
+        return data if isinstance(data, list) else []
+
+    def check_issue_item(
+        self,
+        item: dict[str, Any],
+        username: str,
+        open_pr_repos: set[str] | None = None,
+    ) -> IssueAnalysis:
+        """Analyze one issue search item, fetching its last comment page only when helpful."""
+        repo_full = repo_from_issue(item)
+        number = int(item.get("number") or 0)
+        assignees = [
+            str(a.get("login"))
+            for a in (item.get("assignees") or [])
+            if a and a.get("login")
+        ]
+        user_low = username.lower()
+        assigned_to_other = bool(assignees) and not any(
+            a.lower() == user_low for a in assignees
+        )
+        comments_count = int(item.get("comments") or 0)
+        comments: list[dict[str, Any]] = []
+        if not assigned_to_other and comments_count > 0 and "/" in repo_full:
+            owner, repo = repo_full.split("/", 1)
+            try:
+                comments = self.get_issue_last_comments(owner, repo, number, comments_count)
+            except WhoseturnError:
+                raise
+            except Exception as exc:
+                raise PrFetchError(f"{repo_full}#{number}", str(exc)) from exc
+        return analyze_issue(item, comments, username, open_pr_repos=open_pr_repos)
+
+    def check_issue(
+        self,
+        target: IssueTarget,
+        username: str | None = None,
+        open_pr_repos: set[str] | None = None,
+    ) -> IssueAnalysis:
+        """Fetch and analyze a single explicit issue target."""
+        user = username or self.get_current_user_login()
+        try:
+            issue = self.get_json(f"repos/{target.owner}/{target.repo}/issues/{target.number}")
+            if issue.get("pull_request"):
+                raise PrFetchError(target.label, "Target is a pull request, not an issue.")
+            total_comments = int(issue.get("comments") or 0)
+            comments = (
+                self.get_issue_last_comments(
+                    target.owner, target.repo, target.number, total_comments
+                )
+                if total_comments > 0
+                else []
+            )
+        except WhoseturnError:
+            raise
+        except PrFetchError:
+            raise
+        except Exception as exc:
+            raise PrFetchError(target.label, str(exc)) from exc
+        return analyze_issue(issue, comments, user, open_pr_repos=open_pr_repos)
 
     def get_workflow_history(
         self,
@@ -917,65 +1028,154 @@ class GitHubClient:
         raw_targets: Iterable[str],
         repo_filter: str | None = None,
         on_progress: Callable[[int, int, str], None] | None = None,
+        include_prs: bool = True,
+        include_issues: bool = True,
     ) -> CheckResult:
-        """Resolve CLI targets and check all PRs concurrently."""
+        """Resolve CLI targets and check PRs and issues concurrently."""
         pr_targets: list[PrTarget] = []
-        seen_labels: set[str] = set()
+        issue_targets: list[IssueTarget] = []
+        user_queries: list[str | None] = []
+        seen_pr_labels: set[str] = set()
+        seen_issue_labels: set[str] = set()
         raw_list = list(raw_targets)
         normalized_repo = parse_repo_filter(repo_filter) if repo_filter else None
 
         if not raw_list:
-            for t in self.search_open_prs(None, repo_filter=normalized_repo):
-                if t.label not in seen_labels:
-                    seen_labels.add(t.label)
-                    pr_targets.append(t)
+            user_queries.append(None)
         else:
             for raw in raw_list:
                 parsed = parse_target(raw)
                 if isinstance(parsed, PrTarget):
+                    if not include_prs:
+                        continue
                     if normalized_repo and f"{parsed.owner}/{parsed.repo}" != normalized_repo:
                         continue
-                    if parsed.label not in seen_labels:
-                        seen_labels.add(parsed.label)
+                    if parsed.label not in seen_pr_labels:
+                        seen_pr_labels.add(parsed.label)
                         pr_targets.append(parsed)
+                elif isinstance(parsed, IssueTarget):
+                    if not include_issues:
+                        continue
+                    if normalized_repo and f"{parsed.owner}/{parsed.repo}" != normalized_repo:
+                        continue
+                    if parsed.label not in seen_issue_labels:
+                        seen_issue_labels.add(parsed.label)
+                        issue_targets.append(parsed)
                 else:
-                    for t in self.search_open_prs(parsed, repo_filter=normalized_repo):
-                        if t.label not in seen_labels:
-                            seen_labels.add(t.label)
-                            pr_targets.append(t)
+                    user_queries.append(parsed)
+
+        issue_search_items: list[tuple[str, dict[str, Any]]] = []
+        if user_queries:
+            if None in user_queries:
+                self.get_current_user_login()
+            for u in user_queries:
+                with ThreadPoolExecutor(max_workers=2) as pool:
+                    fut_prs = (
+                        pool.submit(self.search_open_prs, u, normalized_repo)
+                        if include_prs
+                        else None
+                    )
+                    fut_issues = (
+                        pool.submit(self.search_open_issues, u, normalized_repo)
+                        if include_issues
+                        else None
+                    )
+                    if fut_prs is not None:
+                        for t in fut_prs.result():
+                            if t.label not in seen_pr_labels:
+                                seen_pr_labels.add(t.label)
+                                pr_targets.append(t)
+                    if fut_issues is not None:
+                        resolved_user, items = fut_issues.result()
+                        for it in items:
+                            repo_full = repo_from_issue(it)
+                            lbl = f"{repo_full}#{it.get('number')}"
+                            if lbl not in seen_issue_labels:
+                                seen_issue_labels.add(lbl)
+                                issue_search_items.append((resolved_user, it))
 
         analyses: list[PullAnalysis] = []
+        issues: list[IssueAnalysis] = []
         errors: list[PrError] = []
-        if not pr_targets:
-            return CheckResult(analyses=analyses, errors=errors)
+        total = len(pr_targets) + len(issue_targets) + len(issue_search_items)
+        if total == 0:
+            return CheckResult(analyses=analyses, errors=errors, issues=issues)
 
-        results_by_idx: dict[int, PullAnalysis | PrError] = {}
-        total = len(pr_targets)
         done = 0
-        with ThreadPoolExecutor(max_workers=self._max_workers) as pool:
-            future_map = {
-                pool.submit(self.check_pr, t): (idx, t)
-                for idx, t in enumerate(pr_targets)
-            }
-            for fut in as_completed(future_map):
-                idx, t = future_map[fut]
-                try:
-                    results_by_idx[idx] = fut.result()
-                except PrFetchError as exc:
-                    results_by_idx[idx] = PrError(target=exc.target, reason=exc.reason)
-                except WhoseturnError:
-                    for pending in future_map:
-                        pending.cancel()
-                    raise
+        progress_lock = threading.Lock()
+
+        def report_done(label: str) -> None:
+            nonlocal done
+            if on_progress is None:
+                return
+            with progress_lock:
                 done += 1
-                if on_progress is not None:
-                    on_progress(done, total, t.label)
+                on_progress(done, total, label)
 
-        for idx in range(total):
-            item = results_by_idx[idx]
-            if isinstance(item, PrError):
-                errors.append(item)
-            else:
-                analyses.append(item)
+        pr_results_by_idx: dict[int, PullAnalysis | PrError] = {}
+        if pr_targets:
+            with ThreadPoolExecutor(max_workers=self._max_workers) as pool:
+                future_map = {
+                    pool.submit(self.check_pr, t): (idx, t)
+                    for idx, t in enumerate(pr_targets)
+                }
+                for fut in as_completed(future_map):
+                    idx, t = future_map[fut]
+                    try:
+                        pr_results_by_idx[idx] = fut.result()
+                    except PrFetchError as exc:
+                        pr_results_by_idx[idx] = PrError(target=exc.target, reason=exc.reason)
+                    except WhoseturnError:
+                        for pending in future_map:
+                            pending.cancel()
+                        raise
+                    report_done(t.label)
 
-        return CheckResult(analyses=analyses, errors=errors)
+            for idx in range(len(pr_targets)):
+                item = pr_results_by_idx[idx]
+                if isinstance(item, PrError):
+                    errors.append(item)
+                else:
+                    analyses.append(item)
+
+        open_pr_repos = {a.repo for a in analyses}
+        total_issues = len(issue_targets) + len(issue_search_items)
+        if total_issues:
+            explicit_user: str | None = None
+            if issue_targets:
+                explicit_user = self.get_current_user_login()
+            issue_results: dict[int, IssueAnalysis | PrError] = {}
+            with ThreadPoolExecutor(max_workers=self._max_workers) as pool:
+                fut_map: dict[Any, tuple[int, str]] = {}
+                offset = 0
+                for idx, it_target in enumerate(issue_targets):
+                    fut = pool.submit(
+                        self.check_issue, it_target, explicit_user, open_pr_repos
+                    )
+                    fut_map[fut] = (offset + idx, it_target.label)
+                offset += len(issue_targets)
+                for idx, (u, raw_item) in enumerate(issue_search_items):
+                    lbl = f"{repo_from_issue(raw_item)}#{raw_item.get('number')}"
+                    fut = pool.submit(self.check_issue_item, raw_item, u, open_pr_repos)
+                    fut_map[fut] = (offset + idx, lbl)
+
+                for fut in as_completed(fut_map):
+                    idx, lbl = fut_map[fut]
+                    try:
+                        issue_results[idx] = fut.result()
+                    except PrFetchError as exc:
+                        issue_results[idx] = PrError(target=exc.target, reason=exc.reason)
+                    except WhoseturnError:
+                        for pending in fut_map:
+                            pending.cancel()
+                        raise
+                    report_done(lbl)
+
+            for idx in range(total_issues):
+                res_item = issue_results[idx]
+                if isinstance(res_item, PrError):
+                    errors.append(res_item)
+                else:
+                    issues.append(res_item)
+
+        return CheckResult(analyses=analyses, errors=errors, issues=issues)

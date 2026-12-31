@@ -20,6 +20,8 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Run unit and fixture tests
         run: python -m unittest discover -s tests -v
+      - name: Test zero-install clone-and-run launcher
+        run: python -m whoseturn --version
       - name: Install package and test CLI entrypoint
         run: |
           python -m pip install .

@@ -9,6 +9,7 @@ import unittest
 
 from whoseturn.rules import (
     Finding,
+    analyze_issue,
     analyze_pull_request,
     compare_job_errors,
     dedupe_workflow_runs,
@@ -594,6 +595,65 @@ class SyntheticRulesTests(unittest.TestCase):
         self.assertEqual(res.verdict, "cant_tell")
         self.assertEqual(res.reasons, ["unknown_failure"])
         self.assertIn("Coverage dropped by 2%", res.findings[0].message)
+
+
+class IssueRulesTests(unittest.TestCase):
+    @staticmethod
+    def _issue(**overrides) -> dict:
+        item = {
+            "number": 10,
+            "title": "Fix widget crash",
+            "html_url": "https://github.com/acme/widget/issues/10",
+            "repository_url": "https://api.github.com/repos/acme/widget",
+            "user": {"login": "maintainer"},
+            "assignees": [],
+        }
+        item.update(overrides)
+        return item
+
+    def test_assigned_to_you_with_and_without_open_pr(self) -> None:
+        res1 = analyze_issue(self._issue(assignees=[{"login": "alice"}]), [], "alice")
+        self.assertEqual(res1.verdict, "assigned_to_you")
+        self.assertIn("open a pull request", res1.next_hint)
+
+        res2 = analyze_issue(
+            self._issue(assignees=[{"login": "alice"}]),
+            [],
+            "alice",
+            open_pr_repos={"acme/widget"},
+        )
+        self.assertEqual(res2.verdict, "assigned_to_you")
+        self.assertIn("you have an open PR in this repo", res2.notes)
+
+    def test_assigned_to_someone_else(self) -> None:
+        res = analyze_issue(self._issue(assignees=[{"login": "bob"}]), [], "alice")
+        self.assertEqual(res.verdict, "assigned_to_other")
+        self.assertIn("bob", res.message)
+
+    def test_authored_issue_triage_and_maintainer_reply(self) -> None:
+        res_wait = analyze_issue(self._issue(user={"login": "alice"}), [], "alice")
+        self.assertEqual(res_wait.verdict, "waiting")
+        self.assertEqual(res_wait.reason, "waiting_for_issue_triage")
+
+        res_reply = analyze_issue(
+            self._issue(user={"login": "alice"}),
+            [
+                {"created_at": "2026-12-30T10:00:00Z", "user": {"login": "maintainer", "type": "User"}},
+                {"created_at": "2026-12-30T11:00:00Z", "user": {"login": "helper[bot]", "type": "Bot"}},
+            ],
+            "alice",
+        )
+        self.assertEqual(res_reply.verdict, "your_turn")
+        self.assertEqual(res_reply.reason, "maintainer_replied_on_your_issue")
+
+    def test_unassigned_commented_waiting_for_assignment(self) -> None:
+        res = analyze_issue(
+            self._issue(),
+            [{"created_at": "2026-12-30T10:00:00Z", "user": {"login": "alice", "type": "User"}}],
+            "alice",
+        )
+        self.assertEqual(res.verdict, "waiting")
+        self.assertEqual(res.reason, "waiting_for_assignment")
 
 
 if __name__ == "__main__":

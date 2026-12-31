@@ -32,11 +32,14 @@ def build_parser() -> argparse.ArgumentParser:
         ),
         epilog=(
             "examples:\n"
-            "  whoseturn                                      check all your open PRs\n"
-            "  whoseturn octocat                              check another user's open PRs\n"
-            "  whoseturn --repo owner/repo                    check your open PRs in one repo\n"
+            "  whoseturn                                      check your open PRs & issues\n"
+            "  whoseturn --prs                                check only your open PRs\n"
+            "  whoseturn --issues                             check only your open issues\n"
+            "  whoseturn octocat                              check another user's PRs & issues\n"
+            "  whoseturn --repo owner/repo                    filter to one repository\n"
             "  whoseturn owner/repo#123                       check one PR by shorthand\n"
             "  whoseturn https://github.com/o/r/pull/123      check one PR by URL\n"
+            "  whoseturn https://github.com/o/r/issues/123    check one issue by URL\n"
             "  whoseturn --json                               machine-readable JSON output"
         ),
     )
@@ -46,8 +49,18 @@ def build_parser() -> argparse.ArgumentParser:
         help="GitHub username, owner/repo#123, or PR URL (default: your open PRs).",
     )
     parser.add_argument(
+        "--prs",
+        action="store_true",
+        help="Only check open pull requests.",
+    )
+    parser.add_argument(
+        "--issues",
+        action="store_true",
+        help="Only check open issues (assigned, authored, or commented).",
+    )
+    parser.add_argument(
         "--repo",
-        help="Filter open PRs to a single repository (owner/repo).",
+        help="Filter open PRs and issues to a single repository (owner/repo).",
     )
     parser.add_argument(
         "--json",
@@ -108,11 +121,18 @@ def main(
     show_progress = bool(err_isatty and err_isatty() and not args.json and not args.quiet)
     last_len = 0
 
+    include_prs = True
+    include_issues = True
+    if args.prs and not args.issues:
+        include_issues = False
+    elif args.issues and not args.prs:
+        include_prs = False
+
     def on_progress(done: int, total: int, label: str) -> None:
         nonlocal last_len
         if not show_progress:
             return
-        msg = f"Checking PRs ({done}/{total}): {label}"
+        msg = f"Checking ({done}/{total}): {label}"
         pad = " " * max(0, last_len - len(msg))
         last_len = len(msg)
         err.write(f"\r{msg}{pad}")
@@ -125,11 +145,14 @@ def main(
 
     gh_client = client or GitHubClient()
     try:
-        result = gh_client.check_targets(
-            args.targets,
-            repo_filter=args.repo,
-            on_progress=on_progress if show_progress else None,
-        )
+        kwargs: dict[str, object] = {
+            "repo_filter": args.repo,
+            "on_progress": on_progress if show_progress else None,
+        }
+        if not include_prs or not include_issues:
+            kwargs["include_prs"] = include_prs
+            kwargs["include_issues"] = include_issues
+        result = gh_client.check_targets(args.targets, **kwargs)  # type: ignore[arg-type]
     except WhoseturnError as exc:
         clear_progress()
         print(f"error: {exc}", file=err)

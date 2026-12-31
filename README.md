@@ -28,7 +28,15 @@ You only need **Python 3.10+** and the **GitHub CLI (`gh`)**. No API tokens to c
    gh auth login
    ```
 
-3. **Install and run `whoseturn`:**
+3. **Clone & run right away (no `pip install` needed):**
+   ```bash
+   git clone https://github.com/ashokwebs/whoseturn.git
+   cd whoseturn
+   ./run          # Linux / macOS (or python3 -m whoseturn)
+   whoseturn      # Windows (runs whoseturn.cmd)
+   ```
+
+   Or install it globally so `whoseturn` works from any folder:
    ```bash
    pip install git+https://github.com/ashokwebs/whoseturn.git
    whoseturn
@@ -40,26 +48,24 @@ You only need **Python 3.10+** and the **GitHub CLI (`gh`)**. No API tokens to c
 ## Common commands
 
 ```bash
-whoseturn                                                  # Check all your open PRs
+whoseturn                                                  # Check your open PRs & issues
+whoseturn --prs                                            # Check only your open PRs
+whoseturn --issues                                         # Check only your open issues
 whoseturn https://github.com/Gallopsled/pwntools/pull/2848 # Check one PR by URL
+whoseturn https://github.com/AnjaniBeesu/VISOR/issues/37   # Check one issue by URL
 whoseturn owner/repo#123                                   # Check one PR by shorthand
-whoseturn --repo owner/repo                                # Check your open PRs in one repo
-whoseturn someone                                          # Check someone else's open PRs
+whoseturn --repo owner/repo                                # Filter to one repo
+whoseturn someone                                          # Check someone else's PRs & issues
 whoseturn --json                                           # JSON output for scripts
 whoseturn --no-color                                       # Plain text without colours
 whoseturn --quiet                                          # Hide progress line while loading
 ```
 
-You can also run it without installing from a cloned folder:
-
-```bash
-python -m whoseturn      # Windows
-python3 -m whoseturn     # Linux / macOS
-```
-
 ---
 
 ## What each answer means
+
+### Pull Requests
 
 | Answer | What it means | What to do |
 |---|---|---|
@@ -70,6 +76,15 @@ python3 -m whoseturn     # Linux / macOS
 | **WAITING FOR A MAINTAINER** | Checks are waiting for a maintainer to approve/start them | Wait for a project maintainer |
 | **STILL RUNNING** | Checks haven't finished yet | Check back in a few minutes |
 | **ALL GOOD** | All checks passed | Wait for a review or merge |
+
+### Issues
+
+| Answer | What it means | What to do |
+|---|---|---|
+| **ISSUES ASSIGNED TO YOU** | You were assigned to this issue | Write the fix and open a PR (or finish your open PR in that repo) |
+| **ISSUES — YOUR TURN** | Someone replied on an issue you opened | Read their reply and respond |
+| **ISSUES WAITING FOR A MAINTAINER** | Issue you opened or commented on is still unassigned / unaccepted | Wait for a maintainer to triage or assign it to you |
+| **ISSUES ASSIGNED TO OTHERS** | Another contributor is already assigned | Check before doing any work |
 
 ---
 

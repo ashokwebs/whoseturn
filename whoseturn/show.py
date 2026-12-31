@@ -9,7 +9,15 @@ from typing import Any, Callable, Mapping, TextIO
 
 from whoseturn.github import CheckResult
 from whoseturn.logs import sanitize_text
-from whoseturn.rules import VERDICT_LABELS, VERDICT_ORDER, Finding, PullAnalysis
+from whoseturn.rules import (
+    ISSUE_VERDICT_LABELS,
+    ISSUE_VERDICT_ORDER,
+    VERDICT_LABELS,
+    VERDICT_ORDER,
+    Finding,
+    IssueAnalysis,
+    PullAnalysis,
+)
 
 _VERDICT_COLORS: dict[str, str] = {
     "your_turn": "\x1b[1;31m",
@@ -19,6 +27,12 @@ _VERDICT_COLORS: dict[str, str] = {
     "waiting": "\x1b[1;34m",
     "running": "\x1b[1;33m",
     "green": "\x1b[1;32m",
+}
+_ISSUE_COLORS: dict[str, str] = {
+    "assigned_to_you": "\x1b[1;32m",
+    "your_turn": "\x1b[1;31m",
+    "waiting": "\x1b[1;34m",
+    "assigned_to_other": "\x1b[1;36m",
 }
 _RESET = "\x1b[0m"
 _DIM = "\x1b[2m"
@@ -157,6 +171,21 @@ def format_json(result: CheckResult) -> str:
             }
             for a in result.analyses
         ],
+        "issues": [
+            {
+                "repo": sanitize_text(iss.repo),
+                "number": iss.number,
+                "title": sanitize_text(iss.title),
+                "url": sanitize_text(iss.url),
+                "verdict": iss.verdict,
+                "reason": iss.reason,
+                "message": sanitize_text(iss.message),
+                "next_hint": sanitize_text(iss.next_hint),
+                "assignees": [sanitize_text(x) for x in iss.assignees],
+                "notes": [sanitize_text(n) for n in iss.notes],
+            }
+            for iss in result.issues
+        ],
         "errors": [
             {
                 "target": sanitize_text(err.target),
@@ -191,10 +220,10 @@ _NEXT_HINTS: dict[str, str] = {
 
 def format_text(result: CheckResult, use_color: bool = False) -> str:
     """Render CheckResult as human-readable terminal text."""
-    if not result.analyses and not result.errors:
+    if not result.analyses and not result.issues and not result.errors:
         return (
-            "No open pull requests found.\n"
-            "Tip: check a specific PR with `whoseturn owner/repo#123` or a full GitHub PR URL."
+            "No open pull requests or issues found.\n"
+            "Tip: check a specific PR or issue with `whoseturn owner/repo#123` or a GitHub URL."
         )
 
     grouped: dict[str, list[PullAnalysis]] = {v: [] for v in VERDICT_ORDER}
@@ -239,6 +268,41 @@ def format_text(result: CheckResult, use_color: bool = False) -> str:
                 lines.append(f"  {'':22} {sanitize_text(extra.message)}")
                 _append_finding_details(lines, extra)
 
+        sections.append("\n".join(lines))
+
+    issue_grouped: dict[str, list[IssueAnalysis]] = {v: [] for v in ISSUE_VERDICT_ORDER}
+    for iss in result.issues:
+        issue_grouped.setdefault(iss.verdict, []).append(iss)
+
+    for verdict in ISSUE_VERDICT_ORDER:
+        items = issue_grouped.get(verdict) or []
+        if not items:
+            continue
+        heading = f"{ISSUE_VERDICT_LABELS[verdict]} ({len(items)})"
+        if use_color:
+            heading = f"{_ISSUE_COLORS.get(verdict, '')}{heading}{_RESET}"
+        lines = [heading]
+        for iss in items:
+            label = sanitize_text(f"{iss.repo} #{iss.number}")
+            title = sanitize_text(iss.title)
+            note_suffix = (
+                f" [{', '.join(sanitize_text(n) for n in iss.notes)}]"
+                if iss.notes
+                else ""
+            )
+            msg = sanitize_text(iss.message)
+            if len(label) <= 22:
+                lines.append(f"  {label:<22} {msg}{note_suffix}")
+            else:
+                lines.append(f"  {label}{note_suffix}")
+                lines.append(f"  {'':22} {msg}")
+            if title:
+                title_line = f"  {'':22} Issue: {title}"
+                lines.append(f"{_DIM}{title_line}{_RESET}" if use_color else title_line)
+            if iss.next_hint:
+                lines.append(f"  {'':22} {sanitize_text(iss.next_hint)}")
+            if iss.url:
+                lines.append(f"  {'':22} Link: {sanitize_text(iss.url)}")
         sections.append("\n".join(lines))
 
     if result.errors:

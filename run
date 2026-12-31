@@ -1,0 +1,7 @@
+#!/usr/bin/env python3
+"""Run whoseturn directly from a cloned repo without installing."""
+
+from whoseturn.__main__ import main
+
+if __name__ == "__main__":
+    raise SystemExit(main())
