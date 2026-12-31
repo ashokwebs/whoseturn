@@ -25,7 +25,20 @@ def _configure_utf8_stdio(out: TextIO, err: TextIO) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="whoseturn",
-        description="Find out whether failing checks on open pull requests are yours to fix.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        description=(
+            "Saw a red X on your GitHub pull request? Find out whether it is yours to fix,\n"
+            "waiting on a maintainer, or already broken for everyone else — with proof."
+        ),
+        epilog=(
+            "examples:\n"
+            "  whoseturn                                      check all your open PRs\n"
+            "  whoseturn octocat                              check another user's open PRs\n"
+            "  whoseturn --repo owner/repo                    check your open PRs in one repo\n"
+            "  whoseturn owner/repo#123                       check one PR by shorthand\n"
+            "  whoseturn https://github.com/o/r/pull/123      check one PR by URL\n"
+            "  whoseturn --json                               machine-readable JSON output"
+        ),
     )
     parser.add_argument(
         "targets",

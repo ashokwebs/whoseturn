@@ -168,10 +168,34 @@ def format_json(result: CheckResult) -> str:
     return json.dumps(payload, indent=2)
 
 
+_NEXT_HINTS: dict[str, str] = {
+    "changes_requested": "Next: address the requested changes, commit, and push to update this PR.",
+    "workflow_file_changed": "Next: check the workflow file changes in this PR (syntax or permissions).",
+    "new_errors": "Next: start with the first error(s) listed above — those look new in your PR.",
+    "error_in_changed_file": "Next: fix the error in the file you changed and push a new commit.",
+    "same_error_on_base": "Next: no fix needed from you — this failure is already on the base branch.",
+    "same_error_on_other_prs": "Next: do not edit unrelated files — this same failure happens on other people's PRs too.",
+    "preview_needs_team_approval": "Next: no action needed — wait for a project maintainer to approve the Vercel preview.",
+    "workflow_could_not_start": "Next: nothing to fix in your PR — this workflow failed before your code ran.",
+    "maintainer_must_start_checks": "Next: wait for a maintainer to approve running checks (normal for first-time contributors).",
+    "waiting_for_environment_approval": "Next: wait for a maintainer to approve this step in the repository.",
+    "waiting_for_new_review": "Next: wait for the reviewer to check your new commits.",
+    "same_error_on_one_pr": "Next: open the link to check if it's unrelated; only 1 other PR shows this error so far.",
+    "error_in_unchanged_file": "Next: open the link to inspect the full log before making changes.",
+    "no_error_in_log": "Next: open the link to read the full log (no standard error line was matched).",
+    "maybe_temporary": "Next: this looks like a temporary runner/network issue — ask to re-run the check.",
+    "cancelled": "Next: open the link to see why the check was cancelled.",
+    "unknown_failure": "Next: open the link to view the external check details.",
+}
+
+
 def format_text(result: CheckResult, use_color: bool = False) -> str:
     """Render CheckResult as human-readable terminal text."""
     if not result.analyses and not result.errors:
-        return "No open pull requests found."
+        return (
+            "No open pull requests found.\n"
+            "Tip: check a specific PR with `whoseturn owner/repo#123` or a full GitHub PR URL."
+        )
 
     grouped: dict[str, list[PullAnalysis]] = {v: [] for v in VERDICT_ORDER}
     for analysis in result.analyses:
@@ -235,6 +259,8 @@ def _append_finding_details(lines: list[str], finding: Finding) -> None:
     pad = " " * 25
     if finding.detail:
         lines.append(f"{pad}{sanitize_text(finding.detail)}")
+    elif finding.reason in _NEXT_HINTS:
+        lines.append(f"{pad}{_NEXT_HINTS[finding.reason]}")
     if finding.errors:
         for err in finding.errors[:3]:
             lines.append(f"{pad}Error: {sanitize_text(err)}")

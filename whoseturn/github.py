@@ -273,8 +273,10 @@ class GitHubClient:
                 )
             except FileNotFoundError as exc:
                 raise GhNotFoundError(
-                    "The GitHub CLI (`gh`) was not found. "
-                    "Install it from https://cli.github.com/ and run `gh auth login`."
+                    "GitHub CLI (`gh`) is not installed.\n"
+                    "Install it from https://cli.github.com/ (for example: "
+                    "`winget install GitHub.cli` on Windows, `brew install gh` on macOS, "
+                    "or `sudo apt install gh` on Debian/Ubuntu), then run `gh auth login`."
                 ) from exc
 
             tok = proc.stdout.strip()
@@ -379,8 +381,10 @@ class GitHubClient:
                 )
             except FileNotFoundError as exc:
                 raise GhNotFoundError(
-                    "The GitHub CLI (`gh`) was not found. "
-                    "Install it from https://cli.github.com/ and run `gh auth login`."
+                    "GitHub CLI (`gh`) is not installed.\n"
+                    "Install it from https://cli.github.com/ (for example: "
+                    "`winget install GitHub.cli` on Windows, `brew install gh` on macOS, "
+                    "or `sudo apt install gh` on Debian/Ubuntu), then run `gh auth login`."
                 ) from exc
 
         status_code, headers, body = (
@@ -566,8 +570,10 @@ class GitHubClient:
                 )
             except FileNotFoundError as exc:
                 raise GhNotFoundError(
-                    "The GitHub CLI (`gh`) was not found. "
-                    "Install it from https://cli.github.com/ and run `gh auth login`."
+                    "GitHub CLI (`gh`) is not installed.\n"
+                    "Install it from https://cli.github.com/ (for example: "
+                    "`winget install GitHub.cli` on Windows, `brew install gh` on macOS, "
+                    "or `sudo apt install gh` on Debian/Ubuntu), then run `gh auth login`."
                 ) from exc
 
             try:

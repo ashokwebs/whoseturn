@@ -46,6 +46,9 @@ class GitHubClientTests(unittest.TestCase):
         t1 = parse_target("https://github.com/Gallopsled/pwntools/pull/2848")
         self.assertEqual(t1, PrTarget("Gallopsled", "pwntools", 2848))
 
+        t1_sub = parse_target("https://github.com/Gallopsled/pwntools/pull/2848/checks")
+        self.assertEqual(t1_sub, PrTarget("Gallopsled", "pwntools", 2848))
+
         t2 = parse_target("owner/repo#123")
         self.assertEqual(t2, PrTarget("owner", "repo", 123))
 

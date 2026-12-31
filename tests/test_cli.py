@@ -142,6 +142,7 @@ class ShowAndCliTests(unittest.TestCase):
         self.assertNotIn("\x07", text)
         self.assertNotIn("\x00", text)
         self.assertIn("NOT YOUR FAULT (1)", text)
+        self.assertIn("Next: do not edit unrelated files", text)
         self.assertIn("Proof: https://github.com/evil/repo/actions/runs/1", text)
         self.assertIn("COULD NOT CHECK (1)", text)
 
