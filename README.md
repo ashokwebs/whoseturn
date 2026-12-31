@@ -49,6 +49,7 @@ You only need **Python 3.10+** and the **GitHub CLI (`gh`)**. No API tokens to c
 
 ```bash
 whoseturn                                                  # Check your open PRs & issues
+whoseturn --web                                            # Open the local web dashboard in your browser
 whoseturn --prs                                            # Check only your open PRs
 whoseturn --issues                                         # Check only your open issues
 whoseturn https://github.com/Gallopsled/pwntools/pull/2848 # Check one PR by URL
@@ -60,6 +61,14 @@ whoseturn --json                                           # JSON output for scr
 whoseturn --no-color                                       # Plain text without colours
 whoseturn --quiet                                          # Hide progress line while loading
 ```
+
+### Local Web Dashboard (`whoseturn --web`)
+
+Prefer a visual UI? Run `whoseturn --web` (or `./run --web`) to launch a local, read-only dashboard at `http://127.0.0.1:<port>/`:
+
+- **Summary cards & instant filters** (`Action Needed`, `Not Your Fault`, `Waiting`, `All Good`, `Pull Requests`, `Issues`, search & repo dropdown)
+- **Clickable proof & log links** plus a **Copy polite update** button for `NOT YOUR FAULT` / `WAITING` PRs (never posts automatically)
+- **Light & dark theme**, zero JavaScript build step, and bound strictly to `127.0.0.1`
 
 ---
 

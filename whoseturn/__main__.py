@@ -33,6 +33,7 @@ def build_parser() -> argparse.ArgumentParser:
         epilog=(
             "examples:\n"
             "  whoseturn                                      check your open PRs & issues\n"
+            "  whoseturn --web                                open the local web dashboard\n"
             "  whoseturn --prs                                check only your open PRs\n"
             "  whoseturn --issues                             check only your open issues\n"
             "  whoseturn octocat                              check another user's PRs & issues\n"
@@ -46,7 +47,18 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "targets",
         nargs="*",
-        help="GitHub username, owner/repo#123, or PR URL (default: your open PRs).",
+        help="GitHub username, owner/repo#123, or PR/issue URL (default: your open PRs & issues).",
+    )
+    parser.add_argument(
+        "--web",
+        action="store_true",
+        help="Open a local read-only web dashboard in your browser.",
+    )
+    parser.add_argument(
+        "--port",
+        type=int,
+        default=0,
+        help="Port for --web (default: auto-select a free local port).",
     )
     parser.add_argument(
         "--prs",
@@ -144,6 +156,24 @@ def main(
             err.flush()
 
     gh_client = client or GitHubClient()
+    if args.web:
+        from whoseturn.web import serve_dashboard
+
+        try:
+            return serve_dashboard(
+                client=gh_client,
+                targets=list(args.targets),
+                repo_filter=args.repo,
+                include_prs=include_prs,
+                include_issues=include_issues,
+                port=args.port,
+                out=out,
+            )
+        finally:
+            close_fn = getattr(gh_client, "close", None)
+            if callable(close_fn):
+                close_fn()
+
     try:
         kwargs: dict[str, object] = {
             "repo_filter": args.repo,
